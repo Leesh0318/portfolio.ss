@@ -744,6 +744,129 @@ footer a{text-decoration:underline;text-underline-offset:4px;text-decoration-thi
   .tracker{bottom:46px}
 }
 @media (prefers-reduced-motion:reduce){.tl{transition:none}}
+
+/* ===== pass 5: broadcast frame, diamond index, one button language ===== */
+:root{--cream:#000;--leather:#ece5d6}
+.hx,.home{background:#000}
+.cover{background:#000!important}
+.hx-bg::after{background:linear-gradient(90deg,rgba(0,0,0,.9) 0%,rgba(0,0,0,.5) 34%,rgba(0,0,0,.04) 64%,rgba(0,0,0,.35) 100%),linear-gradient(0deg,#000 0%,rgba(0,0,0,.45) 28%,transparent 52%)}
+.hx-main{padding:150px var(--gut) clamp(84px,11vh,124px)}
+.hx-vf i:nth-child(3),.hx-vf i:nth-child(4){bottom:44px}
+.hx-bug{display:flex;align-items:center;gap:10px;font-family:var(--disp);font-weight:800;font-stretch:75%;font-size:20px;line-height:1;letter-spacing:.01em;text-transform:uppercase;color:#fff}
+.hx-bug::before{content:"";width:9px;height:9px;background:var(--red);rotate:45deg}
+.hx .hero-lead{font-size:clamp(24px,2.6vw,38px);font-weight:700;letter-spacing:-.035em;line-height:1.3;margin:0 0 clamp(22px,3vh,34px);max-width:14em}
+.brand{font-family:var(--sans);font-size:14px;font-weight:700;letter-spacing:-.01em;text-transform:none}
+
+/* broadcast batter graphic */
+.lt{display:flex;align-items:stretch;width:fit-content;max-width:100%;min-height:112px;box-shadow:0 40px 80px -40px rgba(0,0,0,.9)}
+.lt > *{clip-path:inset(0 100% 0 0);transition:clip-path .8s var(--ease)}
+.lt-num{transition-delay:.35s}.lt-id{transition-delay:.55s}.lt-stats{transition-delay:.8s}
+.ready .lt > *{clip-path:inset(0)}
+.lt-num{position:relative;display:grid;place-items:center;padding:6px 24px 0 30px;background:var(--red);color:#fff;font-family:var(--disp);font-weight:900;font-stretch:62%;font-size:96px;line-height:1;letter-spacing:-.02em}
+.lt-num small{position:absolute;left:10px;top:10px;font-size:12px;font-weight:700;font-stretch:90%;letter-spacing:0}
+.lt-id{display:flex;flex-direction:column;justify-content:center;gap:10px;padding:16px 40px 16px 28px;background:var(--leather);color:#000}
+.lt-id h1{display:flex;align-items:baseline;gap:12px;white-space:nowrap;font-size:clamp(34px,3.4vw,48px);font-weight:800;letter-spacing:-.045em;line-height:1}
+.lt-id h1 span{font-size:14px;font-weight:600;letter-spacing:-.01em;color:#5d574d}
+.lt-id p{margin:0;font-size:14px;font-weight:500;color:#4b463e}
+.lt-stats{display:flex;background:rgba(0,0,0,.55);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+.lt-stats a{display:grid;grid-template-columns:auto 1fr;align-content:center;gap:6px 8px;min-width:132px;padding:0 28px;color:#fff;transition:background .3s}
+.lt-stats a + a{box-shadow:inset 1px 0 0 rgba(255,255,255,.12)}
+.lt-stats b{font-family:var(--disp);font-weight:800;font-stretch:80%;font-size:14px;line-height:1.4;color:var(--red);transition:color .3s}
+.lt-stats span{font-size:14px;line-height:1.4;color:rgba(255,255,255,.7)}
+.lt-stats strong{grid-column:1/-1;font-family:var(--disp);font-weight:700;font-stretch:85%;font-size:32px;line-height:1}
+.lt-stats strong small{margin-left:4px;font-family:var(--sans);font-size:14px;font-weight:600;color:rgba(255,255,255,.6)}
+.lt-stats a:hover,.lt-stats a:focus-visible{background:var(--red)}
+.lt-stats a:hover b,.lt-stats a:focus-visible b,.lt-stats a:hover span,.lt-stats a:focus-visible span{color:#fff}
+@media (max-width:760px){
+  .lt{flex-wrap:wrap;width:100%;min-height:0}
+  .lt-num{font-size:64px;padding:12px 16px 6px 22px}
+  .lt-id{flex:1;padding:14px 18px;gap:6px}
+  .lt-id h1{font-size:30px;gap:8px}
+  .lt-id h1 span{display:none}
+  .lt-stats{width:100%}
+  .lt-stats a{flex:1;min-width:0;padding:14px}
+  .lt-stats strong{font-size:24px}
+  .hx .hero-lead{font-size:24px}
+  .hx-bug{font-size:16px}
+}
+
+/* work index: a diamond the ball runs around */
+.works-grid{display:grid;grid-template-columns:minmax(260px,400px) minmax(0,1fr);gap:clamp(40px,7vw,112px);align-items:center}
+.field{position:relative;aspect-ratio:240/214}
+.field svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.field .wk-grass{fill:rgba(242,238,231,.035)}
+.field .wk-path{fill:none;stroke:rgba(242,238,231,.22);stroke-width:1}
+.field .wk-mound{fill:none;stroke:rgba(242,238,231,.2)}
+.field .wk-run{fill:none;stroke:var(--red);stroke-width:2;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .3s linear}
+.field .wk-base{fill:#000;stroke:rgba(242,238,231,.85);stroke-width:1.4;transition:fill .3s,stroke .3s}
+.field .wk-plate{fill:rgba(242,238,231,.85);transition:fill .3s}
+.field .wk-lbl{font-family:var(--disp);font-weight:800;font-stretch:80%;font-size:11px;fill:var(--mute)}
+.runner{--x:120;--y:196;position:absolute;left:calc(var(--x) / 240 * 100%);top:calc(var(--y) / 214 * 100%);width:12%;aspect-ratio:1;translate:-50% -62%;rotate:0deg;
+  background:url(cover-ball-real.png) center/contain no-repeat;filter:drop-shadow(0 8px 8px rgba(0,0,0,.7));transition:left .6s var(--ease),top .6s var(--ease),rotate .6s var(--ease)}
+.works-grid:has(.b1:hover,.b1:focus-visible) .runner{--x:204;--y:112;rotate:220deg}
+.works-grid:has(.b2:hover,.b2:focus-visible) .runner{--x:120;--y:28;rotate:440deg}
+.works-grid:has(.b3:hover,.b3:focus-visible) .runner{--x:36;--y:112;rotate:660deg}
+.works-grid:has(.bh:hover,.bh:focus-visible) .runner{--x:120;--y:196;rotate:880deg}
+.works-grid:has(.b1:hover,.b1:focus-visible,.b2:hover,.b2:focus-visible,.b3:hover,.b3:focus-visible,.bh:hover,.bh:focus-visible) .wk-run.r1{stroke-dashoffset:0}
+.works-grid:has(.b2:hover,.b2:focus-visible,.b3:hover,.b3:focus-visible,.bh:hover,.bh:focus-visible) .wk-run.r2{stroke-dashoffset:0}
+.works-grid:has(.b3:hover,.b3:focus-visible,.bh:hover,.bh:focus-visible) .wk-run.r3{stroke-dashoffset:0}
+.works-grid:has(.bh:hover,.bh:focus-visible) .wk-run.r4{stroke-dashoffset:0}
+.works-grid:has(.b1:hover,.b1:focus-visible) .k1,.works-grid:has(.b2:hover,.b2:focus-visible) .k2,.works-grid:has(.b3:hover,.b3:focus-visible) .k3{fill:var(--red);stroke:var(--red)}
+.works-grid:has(.bh:hover,.bh:focus-visible) .wk-plate{fill:var(--red)}
+.works-grid .ch-list{border-top:1px solid var(--line)}
+.works-grid .ch-row{grid-template-columns:56px minmax(0,1fr);gap:6px 16px;align-items:baseline;padding:26px 0}
+.works-grid .ch-row .n{grid-column:1;grid-row:1/3;font-size:20px}
+.works-grid .ch-row .t{font-family:var(--sans);font-stretch:100%;font-weight:700;font-size:clamp(22px,2.2vw,30px);letter-spacing:-.035em;line-height:1.25;text-transform:none}
+.works-grid .ch-row .d{grid-column:2;font-size:16px;color:var(--mute);transition:color .3s}
+.works-grid .ch-row:hover{padding-left:12px}
+.works-grid .ch-row:hover .d{color:var(--ink2)}
+.ch-preview{display:none!important}
+@media (max-width:820px){
+  .works-grid{grid-template-columns:minmax(0,1fr);gap:40px}
+  .field{width:min(300px,82%);margin:0 auto}
+  .works-grid .ch-row{grid-template-columns:44px minmax(0,1fr);padding:20px 0}
+  .works-grid .ch-row .n{font-size:18px}
+}
+
+/* watch buttons: the same pill and red wipe as the cover */
+.watch{height:48px;padding:0 22px 0 8px;gap:12px;border:0;border-radius:999px;color:#f2eee7;font-size:14px;
+  background:linear-gradient(var(--red),var(--red)) no-repeat 0 0/0% 100%,rgba(242,238,231,.06);
+  box-shadow:inset 0 0 0 1px rgba(242,238,231,.32);transition:background-size .6s var(--ease),box-shadow .4s}
+.watch:hover,.watch:focus-visible{transform:none;background:linear-gradient(var(--red),var(--red)) no-repeat 0 0/100% 100%,rgba(242,238,231,.06);box-shadow:inset 0 0 0 1px var(--red)}
+.watch .yt-ic{width:32px;height:32px;border:0;background:var(--red);color:#fff;font-size:10px;transition:background .35s,color .35s}
+.watch:hover .yt-ic,.watch:focus-visible .yt-ic{background:#f2eee7;color:var(--red)}
+.watch.alt{border:0;background:linear-gradient(var(--red),var(--red)) no-repeat 0 0/0% 100%,transparent}
+.watch.alt:hover,.watch.alt:focus-visible{background:linear-gradient(var(--red),var(--red)) no-repeat 0 0/100% 100%,transparent;box-shadow:inset 0 0 0 1px var(--red)}
+.watch.alt .yt-ic{border:0;background:transparent;box-shadow:inset 0 0 0 1px rgba(255,255,255,.5)}
+.watch.alt:hover .yt-ic,.watch.alt:focus-visible .yt-ic{background:#f2eee7;box-shadow:none;color:var(--red)}
+.watch small{opacity:.7}
+
+/* home: the ball comes home */
+.home{position:relative}
+.home .wrap{z-index:1}
+.home-ball{position:absolute;z-index:0;right:max(4vw,calc((100vw - 1280px) / 2));bottom:12vh;width:min(27vw,370px);pointer-events:none;filter:drop-shadow(0 50px 50px rgba(0,0,0,.8))}
+.home .contact{max-width:min(100%,620px)}
+.go{--ball:40px;--pad:8px;position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;height:56px;margin-top:44px;border-radius:999px;
+  background:rgba(242,238,231,.05);box-shadow:inset 0 0 0 1px rgba(242,238,231,.3);color:#f2eee7;font-size:16px;font-weight:700;letter-spacing:-.02em;transition:box-shadow .5s var(--ease)}
+.go-fill{position:absolute;inset:0;z-index:-1;border-radius:inherit;background:var(--red);transform:scaleX(0);transform-origin:left center;transition:transform .7s var(--ease)}
+.go-ball{position:absolute;top:var(--pad);left:var(--pad);width:var(--ball);height:var(--ball);filter:drop-shadow(0 4px 6px rgba(0,0,0,.45));transition:left .7s var(--ease),transform .7s var(--ease)}
+.go-t{position:relative;display:block;overflow:hidden;white-space:nowrap;height:1.4em;line-height:1.4em;padding:0 28px 0 calc(var(--ball) + var(--pad) + 16px);box-sizing:content-box;transition:padding .7s var(--ease)}
+.go-t span{display:block;transition:transform .55s var(--ease)}
+.go-t span + span{position:absolute;left:calc(var(--ball) + var(--pad) + 16px);top:100%;transition:transform .55s var(--ease),left .7s var(--ease)}
+.go:hover,.go:focus-visible{box-shadow:inset 0 0 0 1px var(--red)}
+.go:hover .go-fill,.go:focus-visible .go-fill{transform:scaleX(1)}
+.go:hover .go-ball,.go:focus-visible .go-ball{left:calc(100% - var(--ball) - var(--pad));transform:rotate(540deg)}
+.go:hover .go-t,.go:focus-visible .go-t{padding:0 calc(var(--ball) + var(--pad) + 16px) 0 28px}
+.go:hover .go-t span,.go:focus-visible .go-t span{transform:translateY(-100%)}
+.go:hover .go-t span + span,.go:focus-visible .go-t span + span{left:28px}
+@media (max-width:760px){
+  .home-ball{top:96px;bottom:auto;width:30vw;right:var(--gut)}
+  .go{height:52px;--ball:36px}
+}
+@media (prefers-reduced-motion:reduce){
+  .lt > *{clip-path:none!important;transition:none!important}
+  .runner,.field .wk-run,.go *,.watch{transition:none!important}
+}
 </style>
 </head>
 <body>
@@ -807,31 +930,27 @@ footer a{text-decoration:underline;text-underline-offset:4px;text-decoration-thi
 <!-- HERO -->
 <section class="hero hx" id="top" data-base="home" data-label="홈">
   <div class="hx-bg"><img src="hero-batter.jpg" alt="야구 배트를 든 타자와 겹쳐진 인물의 흑백 이미지"><div class="grain"></div></div>
-  <div class="hx-num" aria-hidden="true">13</div>
   <div class="hx-vf" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
   <div class="hx-top">
     <span class="hx-rec"><b></b>REC <span id="tc">00:00:00:00</span></span>
-    
+    <span class="hx-bug" aria-hidden="true">Short Stop</span>
   </div>
   <div class="hx-main">
-    <div class="hx-eyebrow">2026 포트폴리오</div>
-    <h1 class="disp split hx-title" aria-label="Short Stop — Sanghyeok's Space"><span>Short</span><span class="o">Stop</span></h1>
-    <div class="hx-row">
-      <p class="hero-lead">좋아하는 것을<br>영상과 디자인으로 전합니다.</p>
-      <div class="hero-meta">
-        <div><b>이상혁</b>Lee Sang Hyeok</div>
-        <div><b>영상, 2D 디자인, 기획</b>Video, design, planning</div>
-        <div><b>한남대학교</b>미디어영상학과</div>
+    <p class="hero-lead">좋아하는 것을<br>영상과 디자인으로 전합니다.</p>
+    <div class="lt">
+      <div class="lt-num" aria-hidden="true"><small>No.</small>13</div>
+      <div class="lt-id">
+        <h1>이상혁<span>Lee Sang Hyeok</span></h1>
+        <p>미디어영상학과, 한남대학교</p>
       </div>
+      <nav class="lt-stats" aria-label="작업 바로가기">
+        <a href="#first"><b>1B</b><span>영상</span><strong>3<small>편</small></strong></a>
+        <a href="#second"><b>2B</b><span>2D 디자인</span><strong>3<small>작업</small></strong></a>
+        <a href="#third"><b>3B</b><span>기획과 경험</span><strong>3<small>건</small></strong></a>
+      </nav>
     </div>
   </div>
-  <div class="hx-hud">
-    
-    <a href="#identity" class="scroll-cue"><i></i>Play ball</a>
-  </div>
 </section>
-
-<div class="marquee hot" aria-hidden="true"><div class="mq" data-dir="1"><span>Short Stop <i></i> <em>Sanghyeok's Space</em> <i></i> Video <i></i> Design <i></i> <em>Story</em> <i></i></span></div></div>
 
 <!-- IDENTITY -->
 <section class="identity sec" id="identity" data-base="home" data-label="아이덴티티">
@@ -910,14 +1029,35 @@ footer a{text-decoration:underline;text-underline-offset:4px;text-decoration-thi
       <div class="eyebrow">작업</div>
       <h2>베이스를 하나씩 밟으며<br>홈으로 돌아옵니다.</h2>
     </div>
-    <div class="ch-list">
-      <a class="ch-row rv" href="#first" data-k="first"><span class="n">1B</span><span class="t disp">First Base</span><span class="d"><b>단편영화와 드라마 인트로</b><span>단편영화 「부성애」 「소리」, 드라마 인트로 패러디 「24시 헬스클럽」</span></span><span class="arr">→</span></a>
-      <a class="ch-row rv" href="#second" data-k="second"><span class="n">2B</span><span class="t disp">Second Base</span><span class="d"><b>2D 디자인</b><span>MBC 리브랜딩, ‘SEVEN’ 포스터, 순우리말 달력 ‘열두 달’</span></span><span class="arr">→</span></a>
-      <a class="ch-row rv" href="#third" data-k="third"><span class="n">3B</span><span class="t disp">Third Base</span><span class="d"><b>기획과 경험</b><span>‘빙그레’ 브랜드 캠페인, AI 상세페이지, ALLOV 브랜딩</span></span><span class="arr">→</span></a>
+    <div class="works-grid">
+      <div class="field" aria-hidden="true">
+        <svg viewBox="0 0 240 214">
+          <path class="wk-grass" d="M120 196 L204 112 L120 28 L36 112 Z"/>
+          <circle class="wk-mound" cx="120" cy="112" r="9"/>
+          <path class="wk-path" d="M120 196 L204 112 L120 28 L36 112 Z"/>
+          <path class="wk-run r1" pathLength="1" d="M120 196 L204 112"/>
+          <path class="wk-run r2" pathLength="1" d="M204 112 L120 28"/>
+          <path class="wk-run r3" pathLength="1" d="M120 28 L36 112"/>
+          <path class="wk-run r4" pathLength="1" d="M36 112 L120 196"/>
+          <rect class="wk-base k1" x="198" y="106" width="12" height="12" transform="rotate(45 204 112)"/>
+          <rect class="wk-base k2" x="114" y="22" width="12" height="12" transform="rotate(45 120 28)"/>
+          <rect class="wk-base k3" x="30" y="106" width="12" height="12" transform="rotate(45 36 112)"/>
+          <path class="wk-plate" d="M113 190 H127 V196 L120 203 L113 196 Z"/>
+          <text class="wk-lbl" x="230" y="116">1B</text>
+          <text class="wk-lbl" x="120" y="4" text-anchor="middle">2B</text>
+          <text class="wk-lbl" x="10" y="116" text-anchor="end">3B</text>
+        </svg>
+        <i class="runner"></i>
+      </div>
+      <div class="ch-list">
+        <a class="ch-row b1" href="#first" data-k="first"><span class="n">1B</span><span class="t">단편영화와 드라마 인트로</span><span class="d">부성애, 소리, 24시 헬스클럽</span></a>
+        <a class="ch-row b2" href="#second" data-k="second"><span class="n">2B</span><span class="t">2D 디자인</span><span class="d">MBC 리브랜딩, SEVEN 포스터, 순우리말 달력 열두 달</span></a>
+        <a class="ch-row b3" href="#third" data-k="third"><span class="n">3B</span><span class="t">기획과 경험</span><span class="d">빙그레 브랜드 캠페인, AI 상세페이지, ALLOV 브랜딩</span></a>
+        <a class="ch-row bh" href="#home"><span class="n">홈</span><span class="t">다시 홈으로</span><span class="d">연락처, 커버로 돌아가기</span></a>
+      </div>
     </div>
   </div>
 </section>
-
 <!-- ============ FIRST BASE ============ -->
 <section class="cover c1" id="first" data-base="1" data-label="1루">
   <div class="ghost" data-speed="-0.15">1B</div>
@@ -1206,6 +1346,7 @@ footer a{text-decoration:underline;text-underline-offset:4px;text-decoration-thi
 
 <!-- HOME -->
 <section class="home" id="home" data-base="4" data-label="홈">
+  <img class="home-ball" src="cover-ball-real.png" alt="" aria-hidden="true">
   <svg class="home-plate" viewBox="0 0 100 100" aria-hidden="true"><path d="M5 5 H95 V55 L50 95 L5 55 Z" fill="#171715"/></svg>
   <div class="wrap" style="width:100%;position:relative">
     <div class="back rv">Back to the</div>
@@ -1215,7 +1356,16 @@ footer a{text-decoration:underline;text-underline-offset:4px;text-decoration-thi
       <div><dt>이름</dt><dd>이상혁 (Lee Sang Hyeok)</dd></div>
       <div><dt>이메일</dt><dd><a href="mailto:dltkdgur3915@naver.com">dltkdgur3915@naver.com</a></dd></div>
     </dl>
-    <a href="index.html" class="cover-cta rv"><svg class="ball" viewBox="0 0 24 24" aria-hidden="true"><use href="#ball"/></svg>처음 커버로 돌아가기<span aria-hidden="true">↺</span></a>
+    <a href="index.html" class="go">
+      <span class="go-fill" aria-hidden="true"></span>
+      <svg class="go-ball" viewBox="0 0 40 40" aria-hidden="true">
+        <defs><radialGradient id="gb" cx="38%" cy="32%" r="70%"><stop offset="0" stop-color="#fbf8f1"/><stop offset=".7" stop-color="#e6decd"/><stop offset="1" stop-color="#b9ad98"/></radialGradient></defs>
+        <circle cx="20" cy="20" r="19.5" fill="url(#gb)"/>
+        <path d="M8.5 4.5C15.5 12 15.5 28 8.5 35.5M31.5 4.5C24.5 12 24.5 28 31.5 35.5" fill="none" stroke="#a51d17" stroke-width=".8"/>
+        <path d="M8.5 4.5C15.5 12 15.5 28 8.5 35.5M31.5 4.5C24.5 12 24.5 28 31.5 35.5" fill="none" stroke="#b8231a" stroke-width="3.6" stroke-dasharray="1 1.9"/>
+      </svg>
+      <span class="go-t"><span>처음 커버로 돌아가기</span><span aria-hidden="true">처음 커버로 돌아가기</span></span>
+    </a>
   </div>
 </section>
 <footer><div class="wrap"><span>© 2026 Sanghyeok's Space</span><a href="index.html">커버로</a><span>고맙습니다.</span></div></footer>
