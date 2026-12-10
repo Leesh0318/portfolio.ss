@@ -802,7 +802,7 @@ footer a{text-decoration:underline;text-underline-offset:4px;text-decoration-thi
 .field .wk-plate{fill:rgba(242,238,231,.85);transition:fill .3s}
 .field .wk-lbl{font-family:var(--disp);font-weight:800;font-stretch:80%;font-size:11px;fill:var(--mute)}
 .runner{--x:120;--y:196;position:absolute;left:calc(var(--x) / 240 * 100%);top:calc(var(--y) / 214 * 100%);width:12%;aspect-ratio:1;translate:-50% -62%;rotate:0deg;
-  background:url(cover-ball-real.png) center/contain no-repeat;filter:drop-shadow(0 8px 8px rgba(0,0,0,.7));transition:left .6s var(--ease),top .6s var(--ease),rotate .6s var(--ease)}
+  background:url(ball-640.webp) center/contain no-repeat;filter:drop-shadow(0 8px 8px rgba(0,0,0,.7));transition:left .6s var(--ease),top .6s var(--ease),rotate .6s var(--ease)}
 .works-grid:has(.b1:hover,.b1:focus-visible) .runner{--x:204;--y:112;rotate:220deg}
 .works-grid:has(.b2:hover,.b2:focus-visible) .runner{--x:120;--y:28;rotate:440deg}
 .works-grid:has(.b3:hover,.b3:focus-visible) .runner{--x:36;--y:112;rotate:660deg}
@@ -911,7 +911,6 @@ footer a{text-decoration:underline;text-underline-offset:4px;text-decoration-thi
 .pcard-no small{position:absolute;left:6px;top:5px;font-size:10px;font-weight:700;font-stretch:90%;letter-spacing:0}
 .pcard-band{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 -12px;padding:14px 22px 12px;background:#000;color:#f2eee7}
 .pcard-band b{font-size:28px;font-weight:800;letter-spacing:-.045em;line-height:1.1}
-.pcard-band span{font-size:16px;font-weight:700;color:var(--red)}
 .pcard-team{display:block;padding:10px 10px 12px;font-size:13px;font-weight:600;color:#4b463e}
 .pcard-glare{position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .4s;
   background:radial-gradient(circle at var(--gx) var(--gy),rgba(255,255,255,.16),transparent 50%)}
@@ -936,6 +935,37 @@ footer a{text-decoration:underline;text-underline-offset:4px;text-decoration-thi
   .play::after{left:14px;right:14px;bottom:12px}
 }
 @media (prefers-reduced-motion:reduce){.pcard-in,.play::after{transition:none!important}}
+
+/* ===== pass 8: one black, no labels over titles, films shown full width ===== */
+/* every section sits on the same black as the cover; MBC keeps its own purple */
+.identity,.journey,.chapters,.proj.dark,.proj.warm,.proj.leaf,.proj.clay{background:#000!important}
+.journey::before{display:none}
+.proj.dark{border-color:var(--line)}
+/* the label above each title repeated the line-up and the facts beside it */
+.p-kicker{display:none}
+/* the three films open on a full-width cinema still */
+.proj[data-base="1"] .p-hero{width:var(--cw,100vw);max-width:none;margin-left:calc(50% - var(--cw,100vw) / 2)}
+.proj[data-base="1"] .p-hero img{aspect-ratio:2.39/1}
+.proj[data-base="1"] .play{padding-left:max(var(--gut),calc((var(--cw,100vw) - var(--max)) / 2 + var(--gut)));padding-right:max(var(--gut),calc((var(--cw,100vw) - var(--max)) / 2 + var(--gut)))}
+.proj[data-base="1"] .play::after{left:max(var(--gut),calc((var(--cw,100vw) - var(--max)) / 2 + var(--gut)));right:max(var(--gut),calc((var(--cw,100vw) - var(--max)) / 2 + var(--gut)))}
+@media (max-width:760px){.proj[data-base="1"] .p-hero img{aspect-ratio:16/9}}
+
+/* ===== pass 9: no boxes, no repeated labels ===== */
+/* section headings stand alone on the page edge; the menu already names each section */
+.sec-head{grid-template-columns:minmax(0,1fr);gap:0}
+/* MBC channel marks: a legend, not four boxes */
+.pls{gap:0 32px;border-top:1px solid rgba(255,255,255,.3);margin-top:16px}
+.pl{border:0;padding:24px 0 0;min-height:0;gap:14px}
+.pl span{opacity:.75}
+/* Binggrae values and the AI page order: rules, not cards */
+.triad,.flow{gap:24px 32px!important}
+.triad div,.flow div{background:transparent!important;border:0!important;border-top:1px solid rgba(242,238,231,.28)!important;padding:20px 0 0!important}
+@media (max-width:820px){
+  .pls{grid-template-columns:minmax(0,1fr);gap:0}
+  .pl{display:grid;grid-template-columns:120px minmax(0,1fr);column-gap:16px;row-gap:2px;align-items:center;padding:18px 0;border-bottom:1px solid rgba(255,255,255,.14)}
+  .pl .shape{grid-row:1/3;height:60px}
+  .pl b,.pl span{grid-column:2}
+}
 </style>
 </head>
 <body>
@@ -948,7 +978,7 @@ footer a{text-decoration:underline;text-underline-offset:4px;text-decoration-thi
 <div class="progress" id="progress"></div>
 
 <div class="ch-preview" id="chp">
-  <img src="film1-hero.jpg" alt="" data-k="first"><img src="mbc-id-full.jpg" alt="" data-k="second"><img src="bing-family.jpg" alt="" data-k="third">
+  <img loading="lazy" decoding="async" src="film1-hero.jpg" alt="" data-k="first"><img loading="lazy" decoding="async" src="mbc-id-full.webp" alt="" data-k="second"><img loading="lazy" decoding="async" src="bing-family.jpg" alt="" data-k="third">
 </div>
 <nav class="mmenu" id="mmenu" aria-label="모바일 메뉴">
   <a href="index.html">커버로</a>
@@ -1025,11 +1055,10 @@ footer a{text-decoration:underline;text-underline-offset:4px;text-decoration-thi
 <section class="identity sec" id="identity" data-base="home" data-label="아이덴티티">
   <div class="wrap">
     <div class="sec-head rv">
-      <div class="eyebrow">아이덴티티</div>
-      <h2>공을 받아 다음 플레이로.<br>장면과 소리를 연결하는 사람.</h2>
+      <h2>장면과 소리를 연결하는 사람.</h2>
     </div>
     <div class="id-grid">
-      <div class="id-logo rv"><img src="logo-evolution.jpg" alt="SS에서 다이아몬드 그라운드로 발전하는 로고 과정"></div>
+      <div class="id-logo rv"><img loading="lazy" decoding="async" src="logo-evolution.jpg" alt="SS에서 다이아몬드 그라운드로 발전하는 로고 과정"></div>
       <div class="id-copy rv">
         <div class="disp">Short Stop<small>Sanghyeok's Space</small></div>
         <p>초기 야구에서 유격수는 외야의 공을 내야로 이어주는 중계 역할을 맡았습니다. 이후 빠른 판단과 넓은 수비 범위를 요구하는 수비의 중심으로 자리 잡았습니다. 공을 받아 다음 플레이로 연결하는 유격수처럼, 저 역시 장면과 소리를 연결해 하나의 이야기를 만드는 미디어 제작자가 되고자 합니다.</p>
@@ -1047,11 +1076,10 @@ footer a{text-decoration:underline;text-underline-offset:4px;text-decoration-thi
       <figure class="portrait rv">
         <div class="pcard" id="pcard">
           <div class="pcard-in">
-            <img src="profile.jpg" alt="이상혁 프로필 사진">
+            <img loading="lazy" decoding="async" src="profile.jpg" alt="이상혁 프로필 사진">
             <span class="pcard-no" aria-hidden="true"><small>No.</small>13</span>
             <div class="pcard-band">
               <b>이상혁</b>
-              <span>유격수</span>
             </div>
             <span class="pcard-team">한남대학교 미디어영상학과</span>
             <i class="pcard-glare" aria-hidden="true"></i>
@@ -1063,7 +1091,6 @@ footer a{text-decoration:underline;text-underline-offset:4px;text-decoration-thi
         </figcaption>
       </figure>
       <div class="intro">
-        <div class="eyebrow rv" style="margin-bottom:24px">소개</div>
         <p class="intro-q rv">궁금한 것이 생기면<br>직접 만들어 보며 배웁니다.</p>
         <p class="rv">무언가를 만들 때면 일단 떠오르는 것들을 펼쳐 놓습니다. 마음에 드는 것끼리 나란히 놓아 보기도 하고, 한참 붙들고 있던 걸 덜어 보기도 합니다. 가볍게 바꿔 본 쪽이 처음 생각보다 마음에 들 때가 있는데, 저는 그 순간이 재미있습니다. 만들기 전에는 몰랐던 제 취향을 그럴 때 조금씩 알아갑니다.</p>
         <p class="rv">앞으로는 영상과 디자인을 통해 더 많은 사람이 미디어를 쉽게 배우고, 자기 이야기를 전할 수 있도록 돕고 싶습니다.</p>
@@ -1084,7 +1111,6 @@ footer a{text-decoration:underline;text-underline-offset:4px;text-decoration-thi
 <section class="journey sec" id="journey" data-base="home" data-label="걸어온 길">
   <div class="wrap" style="position:relative">
     <div class="sec-head rv">
-      <div class="eyebrow">걸어온 길</div>
       <div>
         <h2>한 번의 스윙에<br>수많은 연습이 담기듯.</h2>
         <p style="margin-top:16px">영상과 디자인을 향한 호기심을 이어가며, 저만의 시선과 표현을 찾아온 시간입니다.</p>
@@ -1105,7 +1131,6 @@ footer a{text-decoration:underline;text-underline-offset:4px;text-decoration-thi
 <section class="chapters sec" id="works" data-base="home" data-label="작업">
   <div class="wrap">
     <div class="sec-head rv">
-      <div class="eyebrow">작업</div>
       <h2>베이스를 하나씩 밟으며<br>홈으로 돌아옵니다.</h2>
     </div>
     <div class="works-grid">
@@ -1157,54 +1182,54 @@ footer a{text-decoration:underline;text-underline-offset:4px;text-decoration-thi
       <div class="rv"><div class="p-kicker">단편영화</div><h3 class="p-title">부성애<span class="en">paternal love</span></h3><div class="watch-row"><a class="watch" href="https://youtu.be/wk_ADz65f-Y" target="_blank" rel="noopener"><span class="yt-ic">▶</span>유튜브에서 보기 <small>FHD</small></a></div></div>
       <dl class="meta rv"><div><dt>장르</dt><dd>드라마</dd></div><div><dt>러닝타임</dt><dd>8분 13초</dd></div><div><dt>역할</dt><dd>각본, 편집</dd></div><div><dt>날짜</dt><dd>2024.06</dd></div></dl>
     </div>
-    <figure class="p-hero rv" data-lb><img src="film1-hero.jpg" alt="부성애 — 작은 방에서 마주 앉아 식사하는 아버지와 아들"><a class="play" href="https://youtu.be/wk_ADz65f-Y" target="_blank" rel="noopener" aria-label="부성애 유튜브에서 보기"><span>▶</span><em>부성애 재생</em><i>8:13</i></a></figure>
+    <figure class="p-hero rv" data-lb><img loading="lazy" decoding="async" src="film1-hero.jpg" alt="부성애 — 작은 방에서 마주 앉아 식사하는 아버지와 아들"><a class="play" href="https://youtu.be/wk_ADz65f-Y" target="_blank" rel="noopener" aria-label="부성애 유튜브에서 보기"><span>▶</span><em>부성애 재생</em><i>8:13</i></a></figure>
     <div class="p-body">
       <div class="rv"><h4>기획의도</h4><p class="quote">당연하게만 여겨지는 가족이란 존재, 그 속엔 말로 표현될 수 없는 아버지의 사랑.</p><p style="margin-top:14px">마음을 표현하는 데 서툰 아버지와 아들이 고단한 일상과 어색한 식탁을 지나, 함께하는 한 끼 속에서 관계의 온기를 되찾습니다.</p></div>
       <div class="rv"><h4>줄거리</h4><p>오래된 집에서 살아가는 아버지와 아들. 무뚝뚝한 아버지 앞에서 아들은 시선을 내린다. 아들이 준비한 음식 앞에 마주 앉은 두 사람 사이로, 거리를 달리고 작업 현장에서 전화를 받는 아버지의 장면이 교차한다. 후반부, 아버지의 발에 감긴 붕대와 보호대가 드러나고 마주한 표정은 조금씩 누그러진다. 영화는 다시 함께 식사하는 두 사람을 보여주며 관계의 온기를 남긴다.</p></div>
     </div>
     <div class="gal g3 rv">
-      <figure data-lb><img src="film1-still-1.jpg" alt="부성애 스틸 — 부엌"></figure>
-      <figure data-lb><img src="film1-still-2.jpg" alt="부성애 스틸 — 방 안의 아들"></figure>
-      <figure data-lb><img src="film1-crew.jpg" alt="부성애 촬영팀 단체사진"><figcaption>Production crew</figcaption></figure>
+      <figure data-lb><img loading="lazy" decoding="async" src="film1-still-1.jpg" alt="부성애 스틸 — 부엌"></figure>
+      <figure data-lb><img loading="lazy" decoding="async" src="film1-still-2.jpg" alt="부성애 스틸 — 방 안의 아들"></figure>
+      <figure data-lb><img loading="lazy" decoding="async" src="film1-crew.jpg" alt="부성애 촬영팀 단체사진"><figcaption>Production crew</figcaption></figure>
     </div>
     <span class="label rv">장면 시퀀스</span>
-    <figure class="gal rv"><figure class="full" data-lb><img src="film1-grid.jpg" alt="부성애 비디오 시퀀스"></figure></figure>
+    <figure class="gal rv"><figure class="full" data-lb><img loading="lazy" decoding="async" src="film1-grid.jpg" alt="부성애 비디오 시퀀스"></figure></figure>
   </div>
 </article>
 
-<article id="p-sori" class="proj dark" style="background:#0f1513" data-base="1" data-label="1루">
+<article id="p-sori" class="proj dark" data-base="1" data-label="1루">
   <div class="wrap">
     <div class="p-head">
       <div class="rv"><div class="p-kicker">단편영화</div><h3 class="p-title">소리<span class="en">sound</span></h3><div class="watch-row"><a class="watch" href="https://youtu.be/qdhJYhXI8ro" target="_blank" rel="noopener"><span class="yt-ic">▶</span>유튜브에서 보기 <small>4K</small></a><a class="watch alt" href="https://youtu.be/4hhGCqYzcSM" target="_blank" rel="noopener"><span class="yt-ic">▶</span>FHD로 보기</a></div></div>
       <dl class="meta rv"><div><dt>장르</dt><dd>드라마</dd></div><div><dt>러닝타임</dt><dd>7분 09초</dd></div><div><dt>역할</dt><dd>음향, 편집</dd></div><div><dt>날짜</dt><dd>2025.11</dd></div></dl>
     </div>
-    <figure class="p-hero rv" data-lb><img src="film2-hero.jpg" alt="소리 — 어두운 아파트 복도" style="object-position:center 60%"><a class="play" href="https://youtu.be/qdhJYhXI8ro" target="_blank" rel="noopener" aria-label="소리 유튜브에서 보기"><span>▶</span><em>소리 재생</em><i>7:09</i></a></figure>
+    <figure class="p-hero rv" data-lb><img loading="lazy" decoding="async" src="film2-hero.jpg" alt="소리 — 어두운 아파트 복도" style="object-position:center 60%"><a class="play" href="https://youtu.be/qdhJYhXI8ro" target="_blank" rel="noopener" aria-label="소리 유튜브에서 보기"><span>▶</span><em>소리 재생</em><i>7:09</i></a></figure>
     <div class="p-body">
       <div class="rv"><h4>기획의도</h4><p class="quote">시험과 취업의 압박 속에 고립된 청년의 불안을, 층간소음에 대한 집착과 심리적 붕괴로.</p></div>
       <div class="rv"><h4>줄거리</h4><p>공무원 시험을 준비하는 지훈은 불합격의 좌절 속에서 정체를 알 수 없는 층간소음에 시달린다. 소리의 근원을 쫓던 그는 집착과 분노에 사로잡히고, 점차 현실과 망상의 경계를 잃어간다.</p></div>
     </div>
     <div class="gal g3 rv">
-      <figure data-lb><img src="film2-still-1.jpg" alt="소리 스틸 — 옥상의 인물"></figure>
-      <figure data-lb><img src="film2-still-2.jpg" alt="소리 스틸 — 망치"></figure>
-      <figure data-lb><img src="film2-still-3.jpg" alt="소리 스틸 — 옥상의 두 인물"></figure>
+      <figure data-lb><img loading="lazy" decoding="async" src="film2-still-1.jpg" alt="소리 스틸 — 옥상의 인물"></figure>
+      <figure data-lb><img loading="lazy" decoding="async" src="film2-still-2.jpg" alt="소리 스틸 — 망치"></figure>
+      <figure data-lb><img loading="lazy" decoding="async" src="film2-still-3.jpg" alt="소리 스틸 — 옥상의 두 인물"></figure>
     </div>
     <span class="label rv">장면 시퀀스</span>
-    <div class="gal rv"><figure class="full" data-lb><img src="film2-grid.jpg" alt="소리 비디오 시퀀스"></figure></div>
+    <div class="gal rv"><figure class="full" data-lb><img loading="lazy" decoding="async" src="film2-grid.jpg" alt="소리 비디오 시퀀스"></figure></div>
   </div>
 </article>
 
-<article id="p-gym" class="proj dark" style="background:#1b1b1b" data-base="1" data-label="1루">
+<article id="p-gym" class="proj dark" data-base="1" data-label="1루">
   <div class="wrap">
     <div class="p-head">
       <div class="rv"><div class="p-kicker">드라마 인트로 패러디</div><h3 class="p-title">24시 헬스클럽<span class="en">24 hour Gym</span></h3><div class="watch-row"><a class="watch" href="https://youtu.be/GWlWmy1aWEc" target="_blank" rel="noopener"><span class="yt-ic">▶</span>유튜브에서 보기</a></div></div>
       <dl class="meta rv"><div><dt>형식</dt><dd>인트로 패러디</dd></div><div><dt>러닝타임</dt><dd>1분 18초</dd></div><div><dt>역할</dt><dd>기획, 편집</dd></div><div><dt>도구</dt><dd>After Effects, AI</dd></div></dl>
     </div>
-    <figure class="p-hero rv" data-lb><img src="gym-title.jpg" alt="울끈불끈 영특부대 타이틀"><a class="play" href="https://youtu.be/GWlWmy1aWEc" target="_blank" rel="noopener" aria-label="24시 헬스클럽 유튜브에서 보기"><span>▶</span><em>24시 헬스클럽 재생</em><i>1:18</i></a></figure>
+    <figure class="p-hero rv" data-lb><img loading="lazy" decoding="async" src="gym-title.jpg" alt="울끈불끈 영특부대 타이틀"><a class="play" href="https://youtu.be/GWlWmy1aWEc" target="_blank" rel="noopener" aria-label="24시 헬스클럽 유튜브에서 보기"><span>▶</span><em>24시 헬스클럽 재생</em><i>1:18</i></a></figure>
     <div class="p-body">
       <div class="rv"><h4>기획의도</h4><p class="quote">세 팀원의 개성을 유머러스하게, 모션그래픽과 특수효과로 확장하다.</p></div>
       <div class="rv"><h4>제작과정</h4><p>스토리보드를 바탕으로 크로마키 촬영과 배경음악 녹음을 진행하고 영상과 음원의 싱크를 맞췄습니다. After Effects로 모션그래픽과 특수효과를 적용하고, AI로 크로마키의 배경과 오브젝트를 생성했으며, 팀원 간 피드백으로 점검하며 완성했습니다.</p></div>
     </div>
-    <div class="gal rv"><figure class="full" data-lb><img src="gym-grid.jpg" alt="24시 헬스클럽 비디오 시퀀스"></figure></div>
+    <div class="gal rv"><figure class="full" data-lb><img loading="lazy" decoding="async" src="gym-grid.webp" alt="24시 헬스클럽 비디오 시퀀스"></figure></div>
   </div>
 </article>
 
@@ -1228,7 +1253,7 @@ footer a{text-decoration:underline;text-underline-offset:4px;text-decoration-thi
       <div class="rv"><div class="p-kicker">채널 리디자인</div><h3 class="p-title">MBC<span class="en">Meet Beyond Connect, 만남에서 연결까지.</span></h3></div>
       <dl class="meta rv"><div><dt>유형</dt><dd>채널 리디자인</dd></div><div><dt>구분</dt><dd>개인작업</dd></div><div><dt>날짜</dt><dd>2025.09</dd></div><div><dt>결과물</dt><dd>Station ID, 고지</dd></div></dl>
     </div>
-    <figure class="p-hero rv" data-lb><img src="mbc-id-full.jpg" alt="아이소메트릭 그리드 위 입체 MBC 로고"></figure>
+    <figure class="p-hero rv" data-lb><img loading="lazy" decoding="async" src="mbc-id-full.webp" alt="아이소메트릭 그리드 위 입체 MBC 로고"></figure>
     <div class="p-body">
       <div class="rv"><h4>콘셉트</h4><p class="quote">만남의 친근함을 이어가며, 시청자가 콘텐츠를 선택하고 연결하는 채널 경험.</p></div>
       <div class="rv"><h4>모션 콘셉트</h4><p>분리된 면이 위아래에서 모여 입체 로고를 완성합니다. 조립과 분해의 움직임으로 만남과 연결을 표현했고, 같은 조형 규칙을 다음 프로그램 안내와 12세·15세 시청등급 고지에 적용했습니다.</p></div>
@@ -1252,22 +1277,22 @@ footer a{text-decoration:underline;text-underline-offset:4px;text-decoration-thi
 
     <span class="label rv">스테이션 ID</span>
     <div class="gal g2 rv">
-      <figure data-lb><img src="mbc-id-build.jpg" alt="Station ID — 면이 모이는 장면"></figure>
-      <figure data-lb><img src="mbc-id-split.jpg" alt="Station ID — 분리된 면"></figure>
+      <figure data-lb><img loading="lazy" decoding="async" src="mbc-id-build.webp" alt="Station ID — 면이 모이는 장면"></figure>
+      <figure data-lb><img loading="lazy" decoding="async" src="mbc-id-split.jpg" alt="Station ID — 분리된 면"></figure>
     </div>
     <span class="label rv">온에어 그래픽</span>
     <div class="gal g3 rv">
-      <figure data-lb><img src="mbc-next.jpg" alt="다음 프로그램 안내"><figcaption>Next Program</figcaption></figure>
-      <figure data-lb><img src="mbc-rate12.jpg" alt="12세 시청등급"><figcaption>Rating Board 12</figcaption></figure>
-      <figure data-lb><img src="mbc-rate15.jpg" alt="15세 시청등급"><figcaption>Rating Board 15</figcaption></figure>
+      <figure data-lb><img loading="lazy" decoding="async" src="mbc-next.jpg" alt="다음 프로그램 안내"><figcaption>Next Program</figcaption></figure>
+      <figure data-lb><img loading="lazy" decoding="async" src="mbc-rate12.jpg" alt="12세 시청등급"><figcaption>Rating Board 12</figcaption></figure>
+      <figure data-lb><img loading="lazy" decoding="async" src="mbc-rate15.jpg" alt="15세 시청등급"><figcaption>Rating Board 15</figcaption></figure>
     </div>
   </div>
 </article>
 
-<article id="p-seven" class="proj dark" style="background:#1a1816" data-base="2" data-label="2루">
+<article id="p-seven" class="proj dark" data-base="2" data-label="2루">
   <div class="wrap">
     <div class="seven-grid">
-      <figure class="poster rv" data-lb><img src="seven-poster.jpg" alt="SE7EN 포스터 목업"></figure>
+      <figure class="poster rv" data-lb><img loading="lazy" decoding="async" src="seven-poster.jpg" alt="SE7EN 포스터 목업"></figure>
       <div>
         <div class="p-kicker rv">포스터 디자인</div>
         <div class="seven-title rv">SE7EN</div>
@@ -1278,7 +1303,7 @@ footer a{text-decoration:underline;text-underline-offset:4px;text-decoration-thi
         </div>
       </div>
     </div>
-    <div class="gal rv" style="margin-top:48px"><figure class="full" data-lb><img src="seven-mockups.jpg" alt="SE7EN 카드 목업"></figure></div>
+    <div class="gal rv" style="margin-top:48px"><figure class="full" data-lb><img loading="lazy" decoding="async" src="seven-mockups.jpg" alt="SE7EN 카드 목업"></figure></div>
   </div>
 </article>
 
@@ -1289,7 +1314,7 @@ footer a{text-decoration:underline;text-underline-offset:4px;text-decoration-thi
       <dl class="meta rv"><div><dt>구분</dt><dd>팀 프로젝트</dd></div><div><dt>날짜</dt><dd>2024.06</dd></div><div><dt>재료</dt><dd>연필 드로잉</dd></div><div><dt>강조색</dt><dd style="color:var(--red)">빨간 날짜</dd></div></dl>
     </div>
     <div class="p-body">
-      <div class="rv"><figure data-lb style="cursor:zoom-in"><img src="cal-cover.jpg" alt="Korean Art Calendar 탁상 달력 목업" style="max-width:min(420px,100%);margin:0 auto"></figure></div>
+      <div class="rv"><figure data-lb style="cursor:zoom-in"><img loading="lazy" decoding="async" src="cal-cover.jpg" alt="Korean Art Calendar 탁상 달력 목업" style="max-width:min(420px,100%);margin:0 auto"></figure></div>
       <div class="rv">
         <h4>콘셉트</h4>
         <p>우리말 달 이름과 전통 소재를 결합해 한 해를 열두 장의 이미지로 구성한 포스터 달력입니다. 달 이름의 언어적 정서와 인물·건축·놀이·풍경을 함께 배치해, 일상에서 우리 문화의 이미지를 만날 수 있도록 했습니다.</p>
@@ -1301,10 +1326,10 @@ footer a{text-decoration:underline;text-underline-offset:4px;text-decoration-thi
       </div>
     </div>
     <div class="cal-scroll rv" aria-label="달력 포스터, 가로로 스크롤">
-      <figure data-lb><img src="cal-1.jpg" alt="1–3월 포스터"></figure>
-      <figure data-lb><img src="cal-2.jpg" alt="4–6월 포스터"></figure>
-      <figure data-lb><img src="cal-3.jpg" alt="7–9월 포스터"></figure>
-      <figure data-lb><img src="cal-4.jpg" alt="10–12월 포스터"></figure>
+      <figure data-lb><img loading="lazy" decoding="async" src="cal-1.webp" alt="1–3월 포스터"></figure>
+      <figure data-lb><img loading="lazy" decoding="async" src="cal-2.webp" alt="4–6월 포스터"></figure>
+      <figure data-lb><img loading="lazy" decoding="async" src="cal-3.webp" alt="7–9월 포스터"></figure>
+      <figure data-lb><img loading="lazy" decoding="async" src="cal-4.webp" alt="10–12월 포스터"></figure>
     </div>
     <div class="hscroll-hint"><span>← 드래그해서 넘겨보기 →</span><span class="hbar"><b></b></span></div>
   </div>
@@ -1331,8 +1356,8 @@ footer a{text-decoration:underline;text-underline-offset:4px;text-decoration-thi
       <dl class="meta rv"><div><dt>구분</dt><dd>팀 프로젝트</dd></div><div><dt>날짜</dt><dd>2026.06</dd></div><div><dt>범위</dt><dd>기획, 콘티, 영상</dd></div><div><dt>주제</dt><dd>보훈, 스포츠 영웅</dd></div></dl>
     </div>
     <div class="gal g2 rv" style="margin-bottom:56px">
-      <figure data-lb><img src="bing-family.jpg" alt="아이스크림을 나눠 먹으며 웃는 아빠와 딸" style="aspect-ratio:10/9"></figure>
-      <figure data-lb><img src="bing-products.jpg" alt="바나나맛우유, 투게더, 메로나" style="aspect-ratio:10/9"></figure>
+      <figure data-lb><img loading="lazy" decoding="async" src="bing-family.jpg" alt="아이스크림을 나눠 먹으며 웃는 아빠와 딸" style="aspect-ratio:10/9"></figure>
+      <figure data-lb><img loading="lazy" decoding="async" src="bing-products.jpg" alt="바나나맛우유, 투게더, 메로나" style="aspect-ratio:10/9"></figure>
     </div>
     <div class="p-body">
       <div class="rv"><h4>기획배경</h4><p class="quote">제품의 기억을 빙그레의 기억으로.</p><p style="margin-top:12px">바나나맛우유, 투게더, 메로나. 익숙한 제품은 각기 다른 기억을 남겼습니다. 가족·친구와 간식을 나눠 먹던 기억이 제품에 대한 친근함으로 이어집니다.</p></div>
@@ -1342,13 +1367,13 @@ footer a{text-decoration:underline;text-underline-offset:4px;text-decoration-thi
     <div class="bing-slogan">
       <p class="problem rv">한눈에 알아볼 수 있는 제품.<br>세대가 함께 나눌 수 있는 추억.<span class="but">BUT,</span>제품마다 쌓인 기억을 하나로 잇는 메시지가 약하다.</p>
       <div class="rv">
-        <img src="bing-logo.jpg" alt="모든 순간을 빙그레 슬로건" style="max-width:min(420px,100%);border-radius:4px">
+        <img loading="lazy" decoding="async" src="bing-logo.jpg" alt="모든 순간을 빙그레 슬로건" style="max-width:min(420px,100%);border-radius:4px">
         <p style="margin-top:16px;font-size:15px;color:var(--ink2)"><b style="color:var(--red)">프로젝트 제안 슬로건</b> — 일상의 미소를 브랜드의 약속으로. 빙그레라는 이름에 ‘일상에 미소를 더하는 브랜드’라는 의미를 담습니다.</p>
       </div>
     </div>
 
     <span class="label rv">보훈에서 찾은 ‘오늘’의 가치: 2023 가장 늦은 졸업식, 2024 처음 입는 광복, 2025 처음 듣는 광복</span>
-    <div class="gal rv"><figure class="full" data-lb><img src="bing-bohun.jpg" alt="빙그레 보훈 캠페인 3편"></figure></div>
+    <div class="gal rv"><figure class="full" data-lb><img loading="lazy" decoding="async" src="bing-bohun.jpg" alt="빙그레 보훈 캠페인 3편"></figure></div>
 
     <span class="label rv">왜 보훈을 ‘영웅’으로 풀었나</span>
     <div class="triad rv">
@@ -1362,7 +1387,7 @@ footer a{text-decoration:underline;text-underline-offset:4px;text-decoration-thi
       <div class="rv"><h4>스포츠 영웅 편을 선택한 이유</h4><p>한 선수의 도전은 사람들에게 ‘함께 응원하고 웃었던 순간’으로 남습니다. 보훈경영에서 발견한 ‘누군가의 헌신을 함께 기억하는 일’을 관객이 자신의 경험으로 떠올릴 수 있는 이야기로 풀었습니다.</p></div>
     </div>
     <span class="label rv">장면 시퀀스</span>
-    <div class="gal rv"><figure class="full" data-lb><img src="bing-sequence.jpg" alt="스포츠 영웅 편 비디오 시퀀스"></figure></div>
+    <div class="gal rv"><figure class="full" data-lb><img loading="lazy" decoding="async" src="bing-sequence.jpg" alt="스포츠 영웅 편 비디오 시퀀스"></figure></div>
     <p class="final-line rv">서로 다른 세대가 같은 경기를 기억하고, 오늘도 함께 응원할 수 있다.</p>
   </div>
 </article>
@@ -1390,24 +1415,24 @@ footer a{text-decoration:underline;text-underline-offset:4px;text-decoration-thi
 
     <span class="label rv">단계별로 넓혀 간 과정</span>
     <div class="phases rv">
-      <div class="phase"><small>PHASE 1</small><b>식품</b><span>반찬 브랜드 레퍼런스를 분석해 서사·카피 공식을 만들고 마스터 프롬프트 1차 완성</span></div>
-      <div class="phase"><small>UPDATE</small><b>모델 전환</b><span>Nano Banana → GPT Images 2.0. 이미지 안 한글 문구가 정확히 나오도록 교체</span></div>
-      <div class="phase"><small>PHASE 2</small><b>화장품</b><span>원본 보존·실사 품질·법적 표기까지 다루도록 10개 PART로 확장</span></div>
-      <div class="phase"><small>PHASE 3</small><b>카테고리 확장</b><span>가전·제품·의류로 넓히고 보고핏(BOGOFIT) 플랫폼과 연계</span></div>
+      <div class="phase"><small>1단계</small><b>식품</b><span>반찬 브랜드 레퍼런스를 분석해 서사·카피 공식을 만들고 마스터 프롬프트 1차 완성</span></div>
+      <div class="phase"><small>업데이트</small><b>모델 전환</b><span>Nano Banana → GPT Images 2.0. 이미지 안 한글 문구가 정확히 나오도록 교체</span></div>
+      <div class="phase"><small>2단계</small><b>화장품</b><span>원본 보존·실사 품질·법적 표기까지 다루도록 10개 PART로 확장</span></div>
+      <div class="phase"><small>3단계</small><b>카테고리 확장</b><span>가전·제품·의류로 넓히고 보고핏(BOGOFIT) 플랫폼과 연계</span></div>
     </div>
 
     <span class="label rv">제작 순서: 제품 정보 입력 → 분석 → 상세페이지 기획 → 이미지 생성 → 최종 검수</span>
     <div class="gal g2 rv">
-      <figure data-lb><img src="ai-result-1.jpg" alt="Eucerin 상세페이지 결과물"></figure>
-      <figure data-lb><img src="ai-result-2.jpg" alt="오토바이 헬멧 상세페이지 결과물"></figure>
+      <figure data-lb><img loading="lazy" decoding="async" src="ai-result-1.jpg" alt="Eucerin 상세페이지 결과물"></figure>
+      <figure data-lb><img loading="lazy" decoding="async" src="ai-result-2.jpg" alt="오토바이 헬멧 상세페이지 결과물"></figure>
     </div>
     <span class="label rv">최종 결과물. 마우스를 올리면 스크롤되고, 클릭하면 전체가 보입니다</span>
     <div class="strips rv">
-      <figure class="strip" data-lb data-tall><img src="detail-even.jpg" alt="Even Radiance Moisturizer 상세페이지" loading="lazy"><span>Even Radiance Moisturizer</span></figure>
-      <figure class="strip" data-lb data-tall><img src="detail-helmet.jpg" alt="볼레바드 오토바이 헬멧 상세페이지" loading="lazy"><span>볼레바드 오토바이 헬멧</span></figure>
-      <figure class="strip" data-lb data-tall><img src="detail-aqua.jpg" alt="아쿠아 오아시스 수분 젤크림 상세페이지" loading="lazy"><span>아쿠아 오아시스 젤크림</span></figure>
-      <figure class="strip" data-lb data-tall><img src="detail-shampoo.jpg" alt="딥 데미지 리페어 샴푸 상세페이지" loading="lazy"><span>딥 데미지 리페어 샴푸</span></figure>
-      <figure class="strip" data-lb data-tall><img src="detail-carrot.jpg" alt="캐럿 카로틴 카밍 워터 패드 상세페이지" loading="lazy"><span>캐럿 카로틴 워터 패드</span></figure>
+      <figure class="strip" data-lb data-tall><img src="detail-even.webp" alt="Even Radiance Moisturizer 상세페이지" loading="lazy"><span>Even Radiance Moisturizer</span></figure>
+      <figure class="strip" data-lb data-tall><img src="detail-helmet.webp" alt="볼레바드 오토바이 헬멧 상세페이지" loading="lazy"><span>볼레바드 오토바이 헬멧</span></figure>
+      <figure class="strip" data-lb data-tall><img src="detail-aqua.webp" alt="아쿠아 오아시스 수분 젤크림 상세페이지" loading="lazy"><span>아쿠아 오아시스 젤크림</span></figure>
+      <figure class="strip" data-lb data-tall><img src="detail-shampoo.webp" alt="딥 데미지 리페어 샴푸 상세페이지" loading="lazy"><span>딥 데미지 리페어 샴푸</span></figure>
+      <figure class="strip" data-lb data-tall><img src="detail-carrot.webp" alt="캐럿 카로틴 카밍 워터 패드 상세페이지" loading="lazy"><span>캐럿 카로틴 워터 패드</span></figure>
     </div>
   </div>
 </article>
@@ -1418,7 +1443,7 @@ footer a{text-decoration:underline;text-underline-offset:4px;text-decoration-thi
       <div class="rv"><div class="p-kicker">공방 브랜드 기획</div><div class="allov-word">ÀLLOV</div><p style="margin-top:10px;font-size:18px;font-weight:700">대전 1인 세라믹 스튜디오 브랜딩</p></div>
       <dl class="meta rv"><div><dt>날짜</dt><dd>2025.09–10</dd></div><div><dt>범위</dt><dd>네이밍, 심볼, 패키지</dd></div><div><dt>콘셉트</dt><dd>흙이 기억하는 것들</dd></div></dl>
     </div>
-    <figure class="p-hero rv" data-lb><img src="allov-bowl.jpg" alt="손으로 빚은 도자기 그릇" style="aspect-ratio:21/9;object-position:center 40%"></figure>
+    <figure class="p-hero rv" data-lb><img loading="lazy" decoding="async" src="allov-bowl.jpg" alt="손으로 빚은 도자기 그릇" style="aspect-ratio:21/9;object-position:center 40%"></figure>
     <div class="p-body">
       <div class="rv"><h4>브랜드 이야기</h4><p class="quote">자연은 언제나 그 자리에 있고, 우리는 그 안에서 다시 숨을 고릅니다.</p><p style="margin-top:12px">올로브(ALLOV)는 자연의 결과 형태를 일상에서 쓰는 도자기로 옮기는 대전의 1인 세라믹 스튜디오입니다. 바쁜 하루 중 좋아하는 잔을 두 손으로 감싸는 순간, 손으로 빚은 작은 그릇 하나가 잠시 자기 속도를 되찾는 계기가 되기를 바랍니다.</p></div>
       <div class="rv"><h4>브랜드 심볼</h4><p>‘All of’에서 따온 이름에는 손끝이 남긴 자국부터 흙 속의 작은 알갱이까지, 그릇을 빚는 동안 생긴 흔적을 모두 품는다는 뜻이 담겨 있습니다.</p>
@@ -1427,9 +1452,9 @@ footer a{text-decoration:underline;text-underline-offset:4px;text-decoration-thi
       </div>
     </div>
     <div class="gal g2 rv">
-      <figure data-lb><img src="allov-sign.jpg" alt="ALLOV 사인 목업"></figure>
-      <figure data-lb><img src="allov-bag.jpg" alt="ALLOV 쇼핑백 목업"></figure>
-      <figure class="full" data-lb><img src="allov-package.jpg" alt="ALLOV 패키지 목업"></figure>
+      <figure data-lb><img loading="lazy" decoding="async" src="allov-sign.jpg" alt="ALLOV 사인 목업"></figure>
+      <figure data-lb><img loading="lazy" decoding="async" src="allov-bag.jpg" alt="ALLOV 쇼핑백 목업"></figure>
+      <figure class="full" data-lb><img loading="lazy" decoding="async" src="allov-package.jpg" alt="ALLOV 패키지 목업"></figure>
     </div>
   </div>
 </article>
@@ -1437,12 +1462,12 @@ footer a{text-decoration:underline;text-underline-offset:4px;text-decoration-thi
 
 <!-- HOME -->
 <section class="home" id="home" data-base="4" data-label="홈">
-  <img class="home-ball" src="cover-ball-real.png" alt="" aria-hidden="true">
+  <img loading="lazy" decoding="async" class="home-ball" src="ball-640.webp" alt="" aria-hidden="true">
   <svg class="home-plate" viewBox="0 0 100 100" aria-hidden="true"><path d="M5 5 H95 V55 L50 95 L5 55 Z" fill="#171715"/></svg>
   <div class="wrap" style="width:100%;position:relative">
     <div class="back rv">Back to the</div>
     <div class="disp rv">Home</div>
-    <p class="lead rv">홈은 끝이 아닌 새로운 시작.</p>
+    <p class="lead rv">함께 만들 이야기가 있다면 메일로 연락 주세요.</p>
     <dl class="contact rv">
       <div><dt>이름</dt><dd>이상혁 (Lee Sang Hyeok)</dd></div>
       <div><dt>이메일</dt><dd><a href="mailto:dltkdgur3915@naver.com">dltkdgur3915@naver.com</a></dd></div>
@@ -1462,15 +1487,7 @@ footer a{text-decoration:underline;text-underline-offset:4px;text-decoration-thi
 <footer><div class="wrap"><span>© 2026 Sanghyeok's Space</span><a href="index.html">커버로</a><span>고맙습니다.</span></div></footer>
 <div class="leave" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#ball"/></svg></div>
 
-<!-- base tracker -->
-<a class="tracker" id="tracker" href="#works" aria-label="현재 챕터">
-  <svg viewBox="0 0 60 60"><path d="M30 8 L52 30 L30 52 L8 30 Z" fill="none" stroke="#bdb6a8" stroke-width="1"/>
-    <rect class="b" data-b="2" x="25" y="3" width="10" height="10" transform="rotate(45 30 8)"/>
-    <rect class="b" data-b="1" x="47" y="25" width="10" height="10" transform="rotate(45 52 30)"/>
-    <rect class="b" data-b="3" x="3" y="25" width="10" height="10" transform="rotate(45 8 30)"/>
-    <path class="b" data-b="4" d="M25 48 H35 V53 L30 57 L25 53 Z"/>
-  </svg>
-</a>
+
 
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="이미지 크게 보기">
   <img alt="">
@@ -1534,12 +1551,12 @@ footer a{text-decoration:underline;text-underline-offset:4px;text-decoration-thi
   $$('.gal, .triad, .phases, .pls, .swatches, .facts, .path').forEach(g => [...g.children].forEach((c, i) => c.style.transitionDelay = (i * 0.08) + 's'));
 
   /* ---- active nav link + base tracker ---- */
-  const tracker = $('#tracker'), bases = $$('.b', tracker);
+  const tracker = $('#tracker'), bases = tracker ? $$('.b', tracker) : [];
   const navLinks = $$('.nav ul a');
   const so = new IntersectionObserver(es => es.forEach(e => {
     if (!e.isIntersecting) return;
     const b = e.target.dataset.base;
-    tracker.classList.toggle('on', b !== 'home');
+    if (tracker) tracker.classList.toggle('on', b !== 'home');
     const n = b === 'home' ? 0 : +b;
     bases.forEach(el => el.classList.toggle('lit', +el.dataset.b <= n));
     const id = e.target.id || (n ? 'works' : '');
@@ -1737,6 +1754,12 @@ footer a{text-decoration:underline;text-underline-offset:4px;text-decoration-thi
       card.classList.remove('live');
       card.style.setProperty('--rx', '0deg'); card.style.setProperty('--ry', '0deg');
     });
+  })();
+
+  /* the visible page width without the scrollbar, for the full-width film stills */
+  (() => {
+    const set = () => document.documentElement.style.setProperty('--cw', document.documentElement.clientWidth + 'px');
+    set(); addEventListener('resize', set);
   })();
 </script>
 </body>
