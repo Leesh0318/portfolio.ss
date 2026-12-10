@@ -22,32 +22,47 @@
   --ease:cubic-bezier(.2,.7,.2,1);
 }
 @media (max-width:760px){:root{--cy:.4}}
-html,body{width:100%;height:100%;overflow:hidden;background:var(--black);color:var(--text);font-family:var(--sans);font-size:16px;line-height:1.6;letter-spacing:-.01em;word-break:keep-all;-webkit-font-smoothing:antialiased}
+html{scroll-snap-type:y proximity;scrollbar-width:none}
+html::-webkit-scrollbar{display:none}
+html,body{width:100%;overflow-x:hidden;background:var(--black);color:var(--text);font-family:var(--sans);font-size:16px;line-height:1.6;letter-spacing:-.01em;word-break:keep-all;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
 :focus-visible{outline:2px solid var(--red);outline-offset:4px}
 ::selection{background:var(--red);color:#fff}
 
 /* stage light: a dim warm pool behind the ball */
 .pool{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0;transition:opacity 2.4s var(--ease);
-  background:radial-gradient(70vmax 55vmax at 50% calc(var(--cy)*100%),#1a1413 0%,#090707 45%,#000 80%)}
+  background:radial-gradient(70vmax 55vmax at 50% var(--cyp,47%),#1a1413 0%,#090707 45%,#000 80%)}
 .lit .pool{opacity:1}
 
-/* the word the ball sits in front of */
-.word{position:fixed;left:0;right:0;top:calc(var(--cy)*100%);z-index:1;translate:0 -50%;
-  text-align:center;white-space:nowrap;pointer-events:none;user-select:none;-webkit-user-select:none;
-  font-family:var(--disp);font-weight:900;font-stretch:62%;font-size:21vw;line-height:.78;letter-spacing:.04em;text-transform:uppercase;
-  color:var(--red);opacity:0;transition:opacity 1.6s .5s var(--ease),letter-spacing 2.6s .3s var(--ease)}
-.lit .word{opacity:1;letter-spacing:-.01em}
+/* the word: two halves the ball pushes apart as it comes toward you */
+.word{position:fixed;inset:0;z-index:1;pointer-events:none;user-select:none;-webkit-user-select:none;
+  font-family:var(--disp);font-weight:900;font-stretch:62%;font-size:200px;line-height:.78;letter-spacing:.04em;text-transform:uppercase;
+  color:var(--red);opacity:0;transition:opacity 1.6s .5s var(--ease)}
+.word span{position:absolute;left:0;top:0;white-space:nowrap;transform-origin:0 0;will-change:transform;transition:letter-spacing 2.6s .3s var(--ease)}
+.word .w1{transform-origin:100% 0}
+.word.v span{transform-origin:50% 0}
+.lit .word{opacity:1}
+.lit .word span{letter-spacing:-.01em}
 
-.stage{position:fixed;inset:0;z-index:2;display:block;width:100%;height:100%;cursor:grab;touch-action:none}
+/* the runway: scrolling is the pitch */
+.runway{position:relative;height:240vh;pointer-events:none}
+.runway i{position:absolute;left:0;width:1px;height:1px}
+.runway .a{top:0;scroll-snap-align:start}
+.runway .b{bottom:0;scroll-snap-align:end}
+.cue{position:fixed;left:50%;z-index:3;translate:-50% 0;display:flex;flex-direction:column;align-items:center;gap:10px;font-size:14px;color:var(--dim);pointer-events:none;
+  opacity:0;transition:opacity .8s 2.2s var(--ease)}
+.cue::after{content:"";width:1px;height:28px;background:linear-gradient(var(--dim),transparent)}
+.lit .cue{opacity:1}
+
+.stage{position:fixed;inset:0;z-index:2;display:block;width:100%;height:100%;cursor:grab;touch-action:pan-y}
 .stage.drag{cursor:grabbing}
 
 /* still image when 3D is unavailable */
-.still{position:fixed;left:50%;top:calc(var(--cy)*100%);z-index:2;translate:-50% -50%;width:min(62vw,60vh);aspect-ratio:1;display:none;
+.still{position:fixed;left:50%;top:47%;z-index:2;translate:-50% -50%;width:min(62vw,60vh);aspect-ratio:1;display:none;
   background:url(cover-ball-real.png) center/contain no-repeat;pointer-events:none}
 .no-gl .still{display:block}
 .no-gl .stage,.no-gl .hint{display:none}
-.no-gl .word,.no-gl .pool{opacity:1;letter-spacing:-.01em}
+.no-gl .word,.no-gl .pool,.no-gl .cue{opacity:1}
 
 /* film grain over everything */
 .grain{position:fixed;inset:-50%;z-index:4;pointer-events:none;opacity:.07;mix-blend-mode:overlay;
@@ -113,9 +128,9 @@ a{color:inherit;text-decoration:none}
 .dia:has(.bh:hover,.bh:focus-visible) .r4{stroke-dashoffset:0;transition-delay:.78s}
 .dia:has(.bh:hover,.bh:focus-visible) .plate{fill:var(--red)}
 
-.hint{position:fixed;left:50%;top:calc(var(--cy)*100% + min(31vw,30vh) + 20px);z-index:3;translate:-50% 0;font-size:14px;color:var(--dim);pointer-events:none;
+.hint{position:fixed;left:50%;top:80%;z-index:3;translate:-50% 0;font-size:14px;color:var(--dim);pointer-events:none;
   opacity:0;transition:opacity .6s}
-.lit .hint{opacity:1;transition-delay:2.4s}
+.lit.caught .hint{opacity:1;transition-delay:.4s}
 .hint.gone{opacity:0!important;transition-delay:0s}
 @media (hover:none){.hint{display:none}}
 
@@ -136,10 +151,10 @@ a{color:inherit;text-decoration:none}
 }
 @media (max-height:560px) and (max-width:760px){.lede p{display:none}}
 /* used once to export the still image */
-.export .pool,.export .word,.export .ui,.export .grain,.export .hint{display:none}
+.export .pool,.export .word,.export .ui,.export .grain,.export .hint,.export .cue,.export .runway{display:none}
 html.export,.export body{background:transparent}
 @media (prefers-reduced-motion:reduce){
-  .pool,.word,.ui,.hint,.go *,.dia *{transition:none!important}
+  .pool,.word,.word span,.ui,.hint,.cue,.go *,.dia *{transition:none!important}
   .grain{animation:none}
 }
 </style>
@@ -152,7 +167,7 @@ html.export,.export body{background:transparent}
 </head>
 <body>
   <div class="pool" aria-hidden="true"></div>
-  <h1 class="word" aria-label="Short Stop, 이상혁의 포트폴리오">Short Stop</h1>
+  <h1 class="word" aria-label="Short Stop, 이상혁의 포트폴리오"><span class="w1">Short</span> <span class="w2">Stop</span></h1>
   <canvas class="stage" id="stage" role="img" aria-label="빨간 실밥이 있는 야구공 3D 오브젝트. 드래그해서 돌려 볼 수 있습니다."></canvas>
   <div class="still" aria-hidden="true"></div>
   <div class="grain" aria-hidden="true"></div>
@@ -198,24 +213,96 @@ html.export,.export body{background:transparent}
   </div>
 
   <div class="hint" id="hint" aria-hidden="true">드래그해서 공을 돌려 보세요</div>
+  <div class="cue" id="cue" aria-hidden="true">스크롤하면 공이 날아옵니다</div>
+  <div class="runway" aria-hidden="true"><i class="a"></i><i class="b"></i></div>
 
   <script>
   // Show the still image if the 3D scene has not drawn within 8 seconds.
   setTimeout(() => { if (!document.documentElement.classList.contains('lit')) document.documentElement.classList.add('no-gl'); }, 8000);
-  // Fit the word to the screen width.
+  // The pitch. At the top of the page the ball is the space between "Short" and "Stop";
+  // scrolling throws it toward you and it pushes the two words apart. The word is never covered.
+  history.scrollRestoration = 'manual';
   (() => {
-    const w = document.querySelector('.word');
-    const fit = () => {
-      w.style.fontSize = '100px';
-      const ls = w.style.letterSpacing; w.style.letterSpacing = '-.01em';
-      const r = document.createRange(); r.selectNodeContents(w);
-      const width = r.getBoundingClientRect().width;
-      w.style.letterSpacing = ls;
-      if (width) w.style.fontSize = Math.min(100 * innerWidth * .94 / width, innerHeight * .5) + 'px';
+    const root = document.documentElement;
+    const word = document.querySelector('.word'), w1 = word.querySelector('.w1'), w2 = word.querySelector('.w2');
+    const topBar = document.querySelector('.top'), bottom = document.querySelector('.bottom');
+    const cue = document.getElementById('cue'), hint = document.getElementById('hint'), still = document.querySelector('.still');
+    const S = window.pitch = { t: 0, e: 0, d: 200, d1: 500, cx: 0, cy: 400, ver: 0 };
+    let W = 0, H = 0, gut = 20, vertical = false, f0 = 200, band = [0, 0], rS = 2.4, rT = 1.9, dirty = true;
+
+    // width of each word per pixel of font size, at its settled letter spacing
+    const measure = () => {
+      const m = document.createElement('span');
+      m.style.cssText = 'position:absolute;visibility:hidden;white-space:nowrap;font-family:var(--disp);font-weight:900;font-stretch:62%;font-size:100px;letter-spacing:-.01em;text-transform:uppercase';
+      document.body.append(m);
+      m.textContent = 'Short'; rS = m.getBoundingClientRect().width / 100;
+      m.textContent = 'Stop'; rT = m.getBoundingClientRect().width / 100;
+      m.remove();
     };
-    (document.fonts ? document.fonts.ready : Promise.resolve()).then(fit);
-    addEventListener('resize', fit);
-    fit();
+    const resize = () => {
+      W = innerWidth; H = innerHeight;
+      gut = Math.min(56, Math.max(20, W * .04));
+      vertical = W < 760 || W / H < .9;
+      word.classList.toggle('v', vertical);
+      if (!vertical) {
+        S.cy = H * .47;
+        f0 = Math.min((W - 2 * gut) / (rS + rT + .12 + .7), H * .5);
+        S.d1 = Math.min(W * .4, H * .56);
+      } else {
+        band = [topBar.getBoundingClientRect().bottom + 16, bottom.getBoundingClientRect().top - 20];
+        S.cy = (band[0] + band[1]) / 2;
+        f0 = (W - 2 * gut) / Math.max(rS, rT);
+        S.d1 = W * .62;
+      }
+      word.style.fontSize = f0 + 'px';
+      root.style.setProperty('--cyp', S.cy + 'px');
+      S.ver++; dirty = true;
+    };
+    const place = () => {
+      const t = S.t, e = S.e = t * t * (3 - 2 * t);
+      let f, D, below;
+      if (!vertical) {
+        const d0 = .7 * f0;
+        D = d0 + (S.d1 - d0) * e;
+        f = Math.min(f0, (W - 2 * gut - D) / (rS + rT + .12));
+        // centre the whole group, not the ball: "Short" is wider than "Stop"
+        const pad = .06 * f, y = S.cy - .39 * f, k = f / f0, cx = S.cx = W / 2 + (rS - rT) * f / 2;
+        w1.style.transform = `translate(calc(${cx - D / 2 - pad}px - 100%), ${y}px) scale(${k})`;
+        w2.style.transform = `translate(${cx + D / 2 + pad}px, ${y}px) scale(${k})`;
+        below = S.cy + .39 * f + 28;
+      } else {
+        f = f0 * (1 - .22 * e);
+        D = .55 * f0 + (S.d1 - .55 * f0) * e;
+        const room = band[1] - band[0], need = 1.72 * f + D;
+        if (need > room) { const k = room / need; f *= k; D *= k; }
+        const pad = .08 * f, k = f / f0;
+        S.cx = W / 2;
+        w1.style.transform = `translate(calc(${W / 2}px - 50%), ${S.cy - D / 2 - pad - .78 * f}px) scale(${k})`;
+        w2.style.transform = `translate(calc(${W / 2}px - 50%), ${S.cy + D / 2 + pad}px) scale(${k})`;
+        below = S.cy + D / 2 + pad + .78 * f + 16;
+      }
+      S.d = D;
+      cue.style.top = below + 'px';
+      if (t > .002) { cue.style.transition = 'opacity .3s'; cue.style.opacity = Math.max(0, 1 - t * 7); }
+      else if (cue.style.opacity) { cue.style.opacity = ''; }
+      hint.style.top = (S.cy + D / 2 + 18) + 'px'; hint.style.left = cue.style.left = S.cx + 'px';
+      still.style.width = D + 'px'; still.style.top = S.cy + 'px'; still.style.left = S.cx + 'px';
+      root.classList.toggle('caught', t > .96);
+    };
+    const progress = () => Math.min(1, Math.max(0, scrollY / Math.max(1, root.scrollHeight - innerHeight)));
+    let prev = performance.now();
+    const tick = (now) => {
+      requestAnimationFrame(tick);
+      const dt = Math.min(.05, Math.max(0, now - prev) / 1000); prev = now;
+      const target = progress();
+      const t = Math.abs(target - S.t) < .0005 ? target : S.t + (target - S.t) * Math.min(1, dt * 9);
+      if (t === S.t && !dirty) return;
+      S.t = t; dirty = false; place();
+    };
+    measure(); resize(); place();
+    (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => { measure(); resize(); });
+    addEventListener('resize', resize);
+    requestAnimationFrame(tick);
   })();
   </script>
 
@@ -368,7 +455,7 @@ html.export,.export body{background:transparent}
     sheen: 0.7, sheenColor: new THREE.Color('#ff5a4a'), sheenRoughness: 0.55, envMapIntensity: 0.3,
   });
 
-  const N2 = 108, HOLE = 0.105, R_T = 0.0145;
+  const N2 = 108, HOLE = 0.108, R_T = 0.021;
   const stitchGeos = [];
   const onSphere = (v, r) => v.normalize().multiplyScalar(r);
   const jit = () => (Math.random() - .5);
@@ -384,10 +471,10 @@ html.export,.export body{background:transparent}
       const lerp = (k) => hole.clone().lerp(inner, k);
       const pts = [
         onSphere(lerp(-0.04), 0.986),                    // under the leather, below the hole
-        onSphere(lerp(0.06), 1.004),                     // coming out of the hole
-        onSphere(lerp(0.3), 1.014),
-        onSphere(lerp(0.6), 1.015),                      // top of the arch
-        onSphere(lerp(0.86), 1.008),
+        onSphere(lerp(0.06), 1.008),                     // coming out of the hole
+        onSphere(lerp(0.3), 1.021),
+        onSphere(lerp(0.6), 1.023),                      // top of the arch
+        onSphere(lerp(0.86), 1.013),
         onSphere(lerp(1.0), 0.992),                      // tucked into the seam
       ];
       const curve = new THREE.CatmullRomCurve3(pts, false, 'centripetal');
@@ -396,7 +483,7 @@ html.export,.export body{background:transparent}
       const pos = g.attributes.position, v = new THREE.Vector3();
       for (let j = 0; j < pos.count; j++) {
         v.fromBufferAttribute(pos, j);
-        const r = v.length(), rC = 1.006;
+        const r = v.length(), rC = 1.01;
         v.multiplyScalar((rC + (r - rC) * 0.72) / r);
         pos.setXYZ(j, v.x, v.y, v.z);
       }
@@ -405,11 +492,11 @@ html.export,.export body{background:transparent}
       g.setAttribute('color', new THREE.BufferAttribute(col, 3));
       stitchGeos.push(g);
       // the leather under and around the thread: a dimpled hole and a faint contact shadow
-      bc.fillStyle = 'rgba(0,0,0,.8)'; dot(bc, hole.clone().normalize(), 0.009);
-      bc.fillStyle = 'rgba(0,0,0,.18)'; dot(bc, hole.clone().normalize(), 0.02);
+      bc.fillStyle = 'rgba(0,0,0,.8)'; dot(bc, hole.clone().normalize(), 0.013);
+      bc.fillStyle = 'rgba(0,0,0,.18)'; dot(bc, hole.clone().normalize(), 0.028);
       for (let k = 0.05; k <= 1; k += 0.1) {
         const q = lerp(k).normalize();
-        cc.fillStyle = 'rgba(70,40,30,.07)'; dot(cc, q, 0.026);
+        cc.fillStyle = 'rgba(70,40,30,.08)'; dot(cc, q, 0.034);
       }
     }
   }
@@ -431,7 +518,9 @@ html.export,.export body{background:transparent}
 
   // spin holds the drag rotation; tilt gives a slight three-quarter view
   const spin = new THREE.Group(); spin.add(ball);
-  const tilt = new THREE.Group(); tilt.add(spin); scene.add(tilt);
+  const throwG = new THREE.Group(); throwG.add(spin);   // backspin while the ball is pitched
+  const tilt = new THREE.Group(); tilt.add(throwG); scene.add(tilt);
+  const P = window.pitch;
   tilt.rotation.set(0.18, 0, -0.32);
   const FACE = -Math.PI / 4; // turns the stamp toward the camera
 
@@ -448,7 +537,7 @@ html.export,.export body{background:transparent}
   const TARGET = { key: 4.2, rim: 5.5, fill: 0.12 };
 
   /* ---------- framing ---------- */
-  let lw = 0, lh = 0;
+  let lw = 0, lh = 0, seen = -1, wpp = 0;
   const layout = () => {
     const w = canvas.clientWidth || innerWidth, h = canvas.clientHeight || innerHeight;
     if (!w || !h) return false;
@@ -456,13 +545,15 @@ html.export,.export body{background:transparent}
     renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
-    const cy = parseFloat(getComputedStyle(root).getPropertyValue('--cy')) || .47;
-    const diameterPx = still ? Math.min(w, h) * .86 : Math.min(w * (w < 760 ? .56 : .62), h * .6);
+    const cy = still ? .5 : P.cy / h;
+    const diameterPx = still ? Math.min(w, h) * .86 : P.d1;
     const visH = 2 * h / diameterPx;                   // world units visible vertically
     camera.position.set(0, 0, visH / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2))));
     camera.lookAt(0, 0, 0);
     tilt.position.y = still ? 0 : (.5 - cy) * visH;
+    wpp = visH / h;   // world units per screen pixel at the ball
     camera.updateProjectionMatrix();
+    seen = P.ver;
     return true;
   };
   new ResizeObserver(() => layout()).observe(canvas);
@@ -503,7 +594,7 @@ html.export,.export body{background:transparent}
 
   const frame = (now) => {
     requestAnimationFrame(frame);
-    if (canvas.clientWidth !== lw || canvas.clientHeight !== lh) { if (!layout()) return; }
+    if (canvas.clientWidth !== lw || canvas.clientHeight !== lh || P.ver !== seen) { if (!layout()) return; }
     const dt = Math.min(0.05, Math.max(0, now - prev) / 1000); prev = now;
     const k = INTRO ? Math.min(1, Math.max(0, now - start) / INTRO) : 1, e = easeOut(k);
 
@@ -516,6 +607,12 @@ html.export,.export body{background:transparent}
       extraX *= Math.pow(0.12, dt);
     }
     spin.rotation.x = extraX;
+    const sc = still ? 1 : P.d / P.d1;
+    tilt.scale.setScalar(sc);
+    tilt.position.x = still ? 0 : (P.cx - lw / 2) * wpp;
+    throwG.rotation.x = still || reduce ? 0 : (1 - P.e) * Math.PI * 4;   // two turns of backspin on the way in
+    wall.position.z = -sc * (1.2 + .5 * P.e);                            // close to the wall at first, then off it
+    wall.material.opacity = .26 + .34 * P.e;                             // a light shadow while it sits between the letters
     if (!reduce && !still) ball.rotation.x = Math.sin(now / 2400) * 0.04;
 
     renderer.render(scene, camera);
