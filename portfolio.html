@@ -867,6 +867,34 @@ footer a{text-decoration:underline;text-underline-offset:4px;text-decoration-thi
   .lt > *{clip-path:none!important;transition:none!important}
   .runner,.field .wk-run,.go *,.watch{transition:none!important}
 }
+
+/* ===== pass 6: each base opens with a broadcast scorebug and its line-up ===== */
+.inning{position:relative;background:#000;padding:clamp(96px,12vw,168px) 0 clamp(72px,8vw,112px);border-top:1px solid var(--line)}
+.in-bug{display:flex;align-items:center;gap:16px;margin-bottom:clamp(28px,3vw,40px);font-size:16px;font-weight:700;color:var(--red)}
+.in-bug svg{width:66px;height:auto;overflow:visible}
+.in-bug rect{fill:#000;stroke:rgba(242,238,231,.55);stroke-width:1.5}
+.in-bug rect.on{fill:var(--red);stroke:var(--red)}
+.in-title{font-size:clamp(48px,7.4vw,120px);font-weight:800;line-height:1.02;letter-spacing:-.055em;color:#f2eee7;max-width:14em;text-wrap:balance}
+.in-lead{margin-top:clamp(18px,2vw,28px);font-size:clamp(17px,1.4vw,20px);font-weight:500;color:var(--ink2);max-width:30em}
+.lineup{list-style:none;margin-top:clamp(56px,7vw,96px);border-top:1px solid rgba(242,238,231,.28)}
+.lineup li{border-bottom:1px solid var(--line)}
+.lineup a{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,.8fr) 112px;gap:24px;align-items:baseline;margin:0 -20px;padding:24px 20px;
+  background:linear-gradient(var(--red),var(--red)) no-repeat 0 0/0% 100%;transition:background-size .55s var(--ease)}
+.lineup b{font-size:clamp(20px,1.9vw,28px);font-weight:700;letter-spacing:-.035em;line-height:1.25;color:#f2eee7}
+.lineup span,.lineup em{font-size:16px;font-style:normal;color:var(--mute);transition:color .3s}
+.lineup time{font-family:var(--disp);font-weight:600;font-stretch:85%;font-size:18px;font-variant-numeric:tabular-nums;text-align:right;color:var(--ink2);transition:color .3s}
+.lineup a:hover,.lineup a:focus-visible{background-size:100% 100%}
+.lineup a:hover span,.lineup a:hover em,.lineup a:hover time,.lineup a:focus-visible span,.lineup a:focus-visible em,.lineup a:focus-visible time{color:#fff}
+.lineup a:focus-visible{outline-offset:-2px}
+@media (max-width:760px){
+  .lineup a{grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;margin:0 -12px;padding:18px 12px}
+  .lineup b{grid-column:1}
+  .lineup time{grid-column:2;grid-row:1}
+  .lineup span{grid-column:1;grid-row:2;font-size:14px}
+  .lineup em{grid-column:2;grid-row:2;font-size:14px;text-align:right}
+}
+/* the English title under each work: a caption, not a second headline */
+.p-title .en{font-family:var(--sans);font-size:18px;font-weight:500;letter-spacing:-.01em;line-height:1.4;opacity:1;color:var(--mute);margin-top:16px}
 </style>
 </head>
 <body>
@@ -1059,16 +1087,20 @@ footer a{text-decoration:underline;text-underline-offset:4px;text-decoration-thi
   </div>
 </section>
 <!-- ============ FIRST BASE ============ -->
-<section class="cover c1" id="first" data-base="1" data-label="1루">
-  <div class="ghost" data-speed="-0.15">1B</div>
+<section class="inning" id="first" data-base="1" data-label="1루">
   <div class="wrap">
-    <div class="eyebrow">1루, 단편영화</div>
-    <div class="disp">First<br>Base</div>
-    <p>장면과 소리를 이어 하나의 이야기로.</p>
+    <div class="in-bug"><svg class="bug" viewBox="0 0 64 44" aria-hidden="true"><rect x="26" y="2" width="12" height="12" transform="rotate(45 32 8)"/><rect class="on" x="46" y="20" width="12" height="12" transform="rotate(45 52 26)"/><rect x="6" y="20" width="12" height="12" transform="rotate(45 12 26)"/></svg><span>1루</span></div>
+    <h2 class="in-title">단편영화와 드라마 인트로</h2>
+    <p class="in-lead">장면과 소리를 이어 하나의 이야기로.</p>
+    <ol class="lineup" aria-label="1루 작업">
+      <li><a href="#p-buseong"><b>부성애</b><span>단편영화, 드라마</span><em>8분 13초</em><time>2024.06</time></a></li>
+      <li><a href="#p-sori"><b>소리</b><span>단편영화, 드라마</span><em>7분 09초</em><time>2025.11</time></a></li>
+      <li><a href="#p-gym"><b>24시 헬스클럽</b><span>드라마 인트로 패러디</span><em>1분 18초</em><time></time></a></li>
+    </ol>
   </div>
 </section>
 
-<article class="proj dark" data-base="1" data-label="1루">
+<article id="p-buseong" class="proj dark" data-base="1" data-label="1루">
   <div class="wrap">
     <div class="p-head">
       <div class="rv"><div class="p-kicker">단편영화</div><h3 class="p-title">부성애<span class="en">paternal love</span></h3><div class="watch-row"><a class="watch" href="https://youtu.be/wk_ADz65f-Y" target="_blank" rel="noopener"><span class="yt-ic">▶</span>유튜브에서 보기 <small>FHD</small></a></div></div>
@@ -1089,7 +1121,7 @@ footer a{text-decoration:underline;text-underline-offset:4px;text-decoration-thi
   </div>
 </article>
 
-<article class="proj dark" style="background:#0f1513" data-base="1" data-label="1루">
+<article id="p-sori" class="proj dark" style="background:#0f1513" data-base="1" data-label="1루">
   <div class="wrap">
     <div class="p-head">
       <div class="rv"><div class="p-kicker">단편영화</div><h3 class="p-title">소리<span class="en">sound</span></h3><div class="watch-row"><a class="watch" href="https://youtu.be/qdhJYhXI8ro" target="_blank" rel="noopener"><span class="yt-ic">▶</span>유튜브에서 보기 <small>4K</small></a><a class="watch alt" href="https://youtu.be/4hhGCqYzcSM" target="_blank" rel="noopener"><span class="yt-ic">▶</span>FHD로 보기</a></div></div>
@@ -1110,7 +1142,7 @@ footer a{text-decoration:underline;text-underline-offset:4px;text-decoration-thi
   </div>
 </article>
 
-<article class="proj dark" style="background:#1b1b1b" data-base="1" data-label="1루">
+<article id="p-gym" class="proj dark" style="background:#1b1b1b" data-base="1" data-label="1루">
   <div class="wrap">
     <div class="p-head">
       <div class="rv"><div class="p-kicker">드라마 인트로 패러디</div><h3 class="p-title">24시 헬스클럽<span class="en">24 hour Gym</span></h3><div class="watch-row"><a class="watch" href="https://youtu.be/GWlWmy1aWEc" target="_blank" rel="noopener"><span class="yt-ic">▶</span>유튜브에서 보기</a></div></div>
@@ -1126,16 +1158,20 @@ footer a{text-decoration:underline;text-underline-offset:4px;text-decoration-thi
 </article>
 
 <!-- ============ SECOND BASE ============ -->
-<section class="cover c2" id="second" data-base="2" data-label="2루">
-  <div class="ghost" data-speed="-0.15">2B</div>
+<section class="inning" id="second" data-base="2" data-label="2루">
   <div class="wrap">
-    <div class="eyebrow">2루, 2D 디자인</div>
-    <div class="disp">Second<br>Base</div>
-    <p>보는 사람이 먼저 느끼도록, 형태와 색으로 말하기.</p>
+    <div class="in-bug"><svg class="bug" viewBox="0 0 64 44" aria-hidden="true"><rect class="on" x="26" y="2" width="12" height="12" transform="rotate(45 32 8)"/><rect x="46" y="20" width="12" height="12" transform="rotate(45 52 26)"/><rect x="6" y="20" width="12" height="12" transform="rotate(45 12 26)"/></svg><span>2루</span></div>
+    <h2 class="in-title">2D 디자인</h2>
+    <p class="in-lead">보는 사람이 먼저 느끼도록, 형태와 색으로 말하기.</p>
+    <ol class="lineup" aria-label="2루 작업">
+      <li><a href="#p-mbc"><b>MBC 리브랜딩</b><span>채널 리디자인</span><em>개인작업</em><time>2025.09</time></a></li>
+      <li><a href="#p-seven"><b>SE7EN 포스터</b><span>포스터 디자인</span><em>개인작업</em><time>2026.07</time></a></li>
+      <li><a href="#p-calendar"><b>열두 달, 우리 시간을 그리다</b><span>포스터 캘린더</span><em>팀 프로젝트</em><time>2024.06</time></a></li>
+    </ol>
   </div>
 </section>
 
-<article class="proj mbcbg" data-base="2" data-label="2루">
+<article id="p-mbc" class="proj mbcbg" data-base="2" data-label="2루">
   <div class="wrap">
     <div class="p-head">
       <div class="rv"><div class="p-kicker">채널 리디자인</div><h3 class="p-title">MBC<span class="en">Meet Beyond Connect, 만남에서 연결까지.</span></h3></div>
@@ -1177,7 +1213,7 @@ footer a{text-decoration:underline;text-underline-offset:4px;text-decoration-thi
   </div>
 </article>
 
-<article class="proj dark" style="background:#1a1816" data-base="2" data-label="2루">
+<article id="p-seven" class="proj dark" style="background:#1a1816" data-base="2" data-label="2루">
   <div class="wrap">
     <div class="seven-grid">
       <figure class="poster rv" data-lb><img src="seven-poster.jpg" alt="SE7EN 포스터 목업"></figure>
@@ -1195,7 +1231,7 @@ footer a{text-decoration:underline;text-underline-offset:4px;text-decoration-thi
   </div>
 </article>
 
-<article class="proj warm" data-base="2" data-label="2루">
+<article id="p-calendar" class="proj warm" data-base="2" data-label="2루">
   <div class="wrap">
     <div class="p-head">
       <div class="rv"><div class="p-kicker">포스터 디자인</div><h3 class="p-title">열두 달,<br>우리 시간을 그리다<span class="en">12-Month Poster Calendar</span></h3></div>
@@ -1224,16 +1260,20 @@ footer a{text-decoration:underline;text-underline-offset:4px;text-decoration-thi
 </article>
 
 <!-- ============ THIRD BASE ============ -->
-<section class="cover c3" id="third" data-base="3" data-label="3루">
-  <div class="ghost" data-speed="-0.15">3B</div>
+<section class="inning" id="third" data-base="3" data-label="3루">
   <div class="wrap">
-    <div class="eyebrow">3루, 기획과 경험</div>
-    <div class="disp">Third<br>Base</div>
-    <p>문제를 발견하고, 구조를 짜고, 끝까지 만들어 보기.</p>
+    <div class="in-bug"><svg class="bug" viewBox="0 0 64 44" aria-hidden="true"><rect x="26" y="2" width="12" height="12" transform="rotate(45 32 8)"/><rect x="46" y="20" width="12" height="12" transform="rotate(45 52 26)"/><rect class="on" x="6" y="20" width="12" height="12" transform="rotate(45 12 26)"/></svg><span>3루</span></div>
+    <h2 class="in-title">기획과 경험</h2>
+    <p class="in-lead">문제를 발견하고, 구조를 짜고, 끝까지 만들어 보기.</p>
+    <ol class="lineup" aria-label="3루 작업">
+      <li><a href="#p-binggrae"><b>빙그레 광고 캠페인</b><span>광고 기획</span><em>팀 프로젝트</em><time>2026.06</time></a></li>
+      <li><a href="#p-ai"><b>AI 상세 페이지</b><span>생성형 AI</span><em>팀 프로젝트</em><time>2026.06</time></a></li>
+      <li><a href="#p-allov"><b>ÀLLOV</b><span>공방 브랜드 기획</span><em>네이밍, 심볼, 패키지</em><time>2025.09–10</time></a></li>
+    </ol>
   </div>
 </section>
 
-<article class="proj warm" data-base="3" data-label="3루">
+<article id="p-binggrae" class="proj warm" data-base="3" data-label="3루">
   <div class="wrap">
     <div class="p-head">
       <div class="rv"><div class="p-kicker">광고 기획</div><h3 class="p-title">빙그레 브랜드<br>광고 캠페인 기획<span class="en">“모든 순간을 빙그레”</span></h3></div>
@@ -1276,7 +1316,7 @@ footer a{text-decoration:underline;text-underline-offset:4px;text-decoration-thi
   </div>
 </article>
 
-<article class="proj leaf" data-base="3" data-label="3루">
+<article id="p-ai" class="proj leaf" data-base="3" data-label="3루">
   <div class="wrap">
     <div class="p-head">
       <div class="rv"><div class="p-kicker">생성형 AI</div><h3 class="p-title">AI 상세 페이지 제작<span class="en">Master-prompt architecture</span></h3></div>
@@ -1321,7 +1361,7 @@ footer a{text-decoration:underline;text-underline-offset:4px;text-decoration-thi
   </div>
 </article>
 
-<article class="proj clay" data-base="3" data-label="3루">
+<article id="p-allov" class="proj clay" data-base="3" data-label="3루">
   <div class="wrap">
     <div class="p-head">
       <div class="rv"><div class="p-kicker">공방 브랜드 기획</div><div class="allov-word">ÀLLOV</div><p style="margin-top:10px;font-size:18px;font-weight:700">대전 1인 세라믹 스튜디오 브랜딩</p></div>
