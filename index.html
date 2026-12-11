@@ -47,7 +47,8 @@ a{color:inherit;text-decoration:none}
 .word .tb{opacity:0}
 .word.v span{transform-origin:50% 0}
 .lit .word{opacity:1}
-.lit .word span{letter-spacing:-.01em}
+:is(.lit,.no-gl) .word span{letter-spacing:calc(-.01em + var(--ls,0em))}
+.word.settled span{transition:none}
 
 /* the runway: scrolling is the pitch */
 .runway{position:relative;height:240vh;pointer-events:none}
@@ -227,6 +228,31 @@ html.export,.export body{background:transparent}
     const S = window.pitch = { t: 0, e: 0, d: 200, d1: 500, cx: 0, cy: 400, ver: 0 };
     let W = 0, H = 0, gut = 20, vertical = false, f0 = 200, band = [0, 0], rS = 2.4, rT = 1.9, dirty = true;
     const R = { s1: 2.4, s2: 4.4, t1: 1.9, t2: 2.3 };
+    // Both words fill their side. The longer word sets the size at the narrowest width (62%);
+    // the shorter one is set wider on Archivo's width axis, and past 125% the rest goes into letter spacing.
+    const WORDS = { s1: 'Short', s2: 'Sanghyeok’s', t1: 'Stop', t2: 'Space' };
+    const N = { s1: 5, s2: 11, t1: 4, t2: 5 };
+    const STR = [62, 75, 87.5, 100, 112.5, 125], T = {};
+    const widthAt = (k, st) => {
+      const w = T[k], i = Math.min(STR.length - 2, Math.max(0, Math.floor((st - 62) / 12.5)));
+      return w[i] + (w[i + 1] - w[i]) * (st - STR[i]) / 12.5;
+    };
+    const fit = (k, ratio) => {
+      const w = T[k];
+      if (ratio <= w[0]) return { st: 62, ls: 0 };
+      if (ratio >= w[w.length - 1]) return { st: 125, ls: Math.min(.3, (ratio - w[w.length - 1]) / N[k]) };
+      let i = 0; while (w[i + 1] < ratio) i++;
+      return { st: STR[i] + 12.5 * (ratio - w[i]) / (w[i + 1] - w[i]), ls: 0 };
+    };
+    const setHalf = (el, a, b, ratio, wm) => {
+      const fa = fit(a, ratio), fb = fit(b, ratio);
+      const st = fa.st + (fb.st - fa.st) * wm, ls = fa.ls + (fb.ls - fa.ls) * wm;
+      el.style.fontStretch = st.toFixed(2) + '%';
+      el.style.setProperty('--ls', ls.toFixed(4) + 'em');
+      const wa = widthAt(a, st) + ls * N[a], wb = widthAt(b, st) + ls * N[b];
+      el.style.width = (wa + (wb - wa) * wm) * f0 + 'px';
+    };
+    let settling = false;
     const tails = [...word.querySelectorAll('.ta')].map((a, i) => [a, word.querySelectorAll('.tb')[i]]);
     const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const ss = (x) => { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x); };
@@ -249,8 +275,9 @@ html.export,.export body{background:transparent}
       const m = document.createElement('span');
       m.style.cssText = 'position:absolute;visibility:hidden;white-space:nowrap;font-family:var(--disp);font-weight:900;font-stretch:62%;font-size:100px;letter-spacing:-.01em;text-transform:uppercase';
       document.body.append(m);
-      const r = (txt) => { m.textContent = txt; return m.getBoundingClientRect().width / 100; };
-      R.s1 = r('Short'); R.s2 = r('Sanghyeok’s'); R.t1 = r('Stop'); R.t2 = r('Space');
+      const r = (txt, st) => { m.style.fontStretch = st + '%'; m.textContent = txt; return m.getBoundingClientRect().width / 100; };
+      for (const [k, txt] of Object.entries(WORDS)) T[k] = STR.map(st => r(txt, st));
+      R.s1 = T.s1[0]; R.s2 = T.s2[0]; R.t1 = T.t1[0]; R.t2 = T.t2[0];
       rS = R.s1; rT = R.t1;
       m.remove();
     };
@@ -281,13 +308,14 @@ html.export,.export body{background:transparent}
       const m = S.m = ss((t - .18) / .6);                                // the name changes in the middle of the pitch
       const wm = ss((m - .3) / .4);                                      // room for the new name opens while both takes are soft
       rS = R.s1 + (R.s2 - R.s1) * wm; rT = R.t1 + (R.t2 - R.t1) * wm;
-      w1.style.width = rS * f0 + 'px'; w2.style.width = rT * f0 + 'px';
       focus(m);
       let f, D, below;
       if (!vertical) {
         const d0 = .7 * f0;
         D = d0 + (S.d1 - d0) * e;
         f = Math.min(f0, (W / 2 - D / 2 - gut) / (Math.max(rS, rT) + .06));
+        const side = (W / 2 - D / 2 - gut) / f - .06;                    // each side's room, in letters of this size
+        setHalf(w1, 's1', 's2', side, wm); setHalf(w2, 't1', 't2', side, wm);
         const pad = .06 * f, y = S.cy - .39 * f, k = f / f0, cx = S.cx = W / 2;
         w1.style.transform = `translate(calc(${cx - D / 2 - pad}px - 100%), ${y}px) scale(${k})`;
         w2.style.transform = `translate(${cx + D / 2 + pad}px, ${y}px) scale(${k})`;
@@ -298,6 +326,8 @@ html.export,.export body{background:transparent}
         const room = band[1] - band[0], need = 1.72 * f + D;
         if (need > room) { const k = room / need; f *= k; D *= k; }
         const pad = .08 * f, k = f / f0;
+        const across = (W - 2 * gut) / f;                                  // stacked: both words span the same width
+        setHalf(w1, 's1', 's2', across, wm); setHalf(w2, 't1', 't2', across, wm);
         S.cx = W / 2;
         w1.style.transform = `translate(calc(${W / 2}px - 50%), ${S.cy - D / 2 - pad - .78 * f}px) scale(${k})`;
         w2.style.transform = `translate(calc(${W / 2}px - 50%), ${S.cy + D / 2 + pad}px) scale(${k})`;
@@ -315,6 +345,8 @@ html.export,.export body{background:transparent}
     let prev = performance.now();
     const tick = (now) => {
       requestAnimationFrame(tick);
+      // once the entrance has tightened the letters, spacing follows the scroll directly
+      if (!settling && (root.classList.contains('lit') || root.classList.contains('no-gl'))) { settling = true; setTimeout(() => word.classList.add('settled'), 3000); }
       const dt = Math.min(.05, Math.max(0, now - prev) / 1000); prev = now;
       const target = progress();
       const t = Math.abs(target - S.t) < .0005 ? target : S.t + (target - S.t) * Math.min(1, dt * 9);
