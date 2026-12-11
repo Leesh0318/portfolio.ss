@@ -40,6 +40,11 @@ a{color:inherit;text-decoration:none}
   color:var(--red);opacity:0;transition:opacity 1.6s .5s var(--ease)}
 .word span{position:absolute;left:0;top:0;white-space:nowrap;transform-origin:0 0;will-change:transform;transition:letter-spacing 2.6s .3s var(--ease)}
 .word .w1{transform-origin:100% 0}
+/* each half is an S plus two tails stacked in the same place; the script pulls focus from one tail to the other */
+.word .w1,.word .w2{display:grid;grid-template-columns:max-content minmax(0,1fr)}
+.word b,.word i{font:inherit;font-style:normal}
+.word i{grid-area:1/2;justify-self:start;white-space:nowrap;transform-origin:0 60%;will-change:filter,opacity,transform}
+.word .tb{opacity:0}
 .word.v span{transform-origin:50% 0}
 .lit .word{opacity:1}
 .lit .word span{letter-spacing:-.01em}
@@ -167,7 +172,7 @@ html.export,.export body{background:transparent}
 </head>
 <body>
   <div class="pool" aria-hidden="true"></div>
-  <h1 class="word" aria-label="Short Stop, 이상혁의 포트폴리오"><span class="w1">Short</span> <span class="w2">Stop</span></h1>
+  <h1 class="word" aria-label="Short Stop, Sanghyeok’s Space. 이상혁의 포트폴리오"><span class="w1" aria-hidden="true"><b>S</b><i class="ta">hort</i><i class="tb">anghyeok’s</i></span> <span class="w2" aria-hidden="true"><b>S</b><i class="ta">top</i><i class="tb">pace</i></span></h1>
   <canvas class="stage" id="stage" role="img" aria-label="빨간 실밥이 있는 야구공 3D 오브젝트. 드래그해서 돌려 볼 수 있습니다."></canvas>
   <div class="still" aria-hidden="true"></div>
   <div class="grain" aria-hidden="true"></div>
@@ -229,14 +234,32 @@ html.export,.export body{background:transparent}
     const cue = document.getElementById('cue'), hint = document.getElementById('hint'), still = document.querySelector('.still');
     const S = window.pitch = { t: 0, e: 0, d: 200, d1: 500, cx: 0, cy: 400, ver: 0 };
     let W = 0, H = 0, gut = 20, vertical = false, f0 = 200, band = [0, 0], rS = 2.4, rT = 1.9, dirty = true;
+    const R = { s1: 2.4, s2: 4.4, t1: 1.9, t2: 2.3 };
+    const tails = [...word.querySelectorAll('.ta')].map((a, i) => [a, word.querySelectorAll('.tb')[i]]);
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const ss = (x) => { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x); };
+    // Rack focus. Mid-pitch the lens leaves "hort / top" and finds "anghyeok's / pace"; the two S's stay sharp throughout.
+    const focus = (m) => {
+      const out = ss(m / .6), inn = 1 - ss((m - .4) / .6);            // how far each take is from focus, 0 = sharp
+      const oa = 1 - ss((m - .28) / .34), ob = ss((m - .38) / .34);    // the outgoing take fades as it softens, the new one as it sharpens
+      const maxB = calm ? 0 : .075 * f0;
+      tails.forEach(([a, b]) => {
+        a.style.opacity = oa; b.style.opacity = ob;
+        a.style.filter = out * maxB > .3 ? `blur(${(out * maxB).toFixed(1)}px)` : 'none';
+        b.style.filter = inn * maxB > .3 ? `blur(${(inn * maxB).toFixed(1)}px)` : 'none';
+        a.style.transform = calm ? '' : `scale(${1 + .03 * out})`;    // a little lens breathing as focus moves
+        b.style.transform = calm ? '' : `scale(${1 + .03 * inn})`;
+      });
+    };
 
     // width of each word per pixel of font size, at its settled letter spacing
     const measure = () => {
       const m = document.createElement('span');
       m.style.cssText = 'position:absolute;visibility:hidden;white-space:nowrap;font-family:var(--disp);font-weight:900;font-stretch:62%;font-size:100px;letter-spacing:-.01em;text-transform:uppercase';
       document.body.append(m);
-      m.textContent = 'Short'; rS = m.getBoundingClientRect().width / 100;
-      m.textContent = 'Stop'; rT = m.getBoundingClientRect().width / 100;
+      const r = (txt) => { m.textContent = txt; return m.getBoundingClientRect().width / 100; };
+      R.s1 = r('Short'); R.s2 = r('Sanghyeok’s'); R.t1 = r('Stop'); R.t2 = r('Space');
+      rS = R.s1; rT = R.t1;
       m.remove();
     };
     const resize = () => {
@@ -246,12 +269,12 @@ html.export,.export body{background:transparent}
       word.classList.toggle('v', vertical);
       if (!vertical) {
         S.cy = H * .47;
-        f0 = Math.min((W - 2 * gut) / (rS + rT + .12 + .7), H * .5);
+        f0 = Math.min((W - 2 * gut) / (R.s1 + R.t1 + .12 + .7), H * .5);   // sized for the opening name
         S.d1 = Math.min(W * .4, H * .56);
       } else {
         band = [topBar.getBoundingClientRect().bottom + 16, bottom.getBoundingClientRect().top - 20];
         S.cy = (band[0] + band[1]) / 2;
-        f0 = (W - 2 * gut) / Math.max(rS, rT);
+        f0 = (W - 2 * gut) / Math.max(R.s1, R.t1);
         S.d1 = W * .62;
       }
       word.style.fontSize = f0 + 'px';
@@ -260,6 +283,11 @@ html.export,.export body{background:transparent}
     };
     const place = () => {
       const t = S.t, e = S.e = t * t * (3 - 2 * t);
+      const m = S.m = ss((t - .18) / .6);                                // the name changes in the middle of the pitch
+      const wm = ss((m - .3) / .4);                                      // room for the new name opens while both takes are soft
+      rS = R.s1 + (R.s2 - R.s1) * wm; rT = R.t1 + (R.t2 - R.t1) * wm;
+      w1.style.width = rS * f0 + 'px'; w2.style.width = rT * f0 + 'px';
+      focus(m);
       let f, D, below;
       if (!vertical) {
         const d0 = .7 * f0;
@@ -271,7 +299,7 @@ html.export,.export body{background:transparent}
         w2.style.transform = `translate(${cx + D / 2 + pad}px, ${y}px) scale(${k})`;
         below = S.cy + .39 * f + 28;
       } else {
-        f = f0 * (1 - .22 * e);
+        f = Math.min(f0 * (1 - .22 * e), (W - 2 * gut) / Math.max(rS, rT));
         D = .55 * f0 + (S.d1 - .55 * f0) * e;
         const room = band[1] - band[0], need = 1.72 * f + D;
         if (need > room) { const k = room / need; f *= k; D *= k; }
