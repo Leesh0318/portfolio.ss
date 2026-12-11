@@ -155,6 +155,18 @@ a{color:inherit;text-decoration:none}
   .top .me span{display:none}
 }
 @media (max-height:560px) and (max-width:760px){.lede p{display:none}}
+
+/* ---- cover pass 2 ---- */
+/* one way in, under the ball */
+.bottom,.bottom:is(*){display:flex;justify-content:center;align-items:flex-end}
+.bottom .go{margin-top:0}
+/* when the name lands the button lights up and the ball rolls across: this is where to go next */
+:is(.lit,.no-gl).caught .go{box-shadow:inset 0 0 0 1px var(--red)}
+:is(.lit,.no-gl).caught .go .go-fill{transform:scaleX(1)}
+:is(.lit,.no-gl).caught .go .go-ball{left:calc(100% - var(--ball) - var(--pad));transform:rotate(540deg)}
+:is(.lit,.no-gl).caught .go .go-t{padding:0 calc(var(--ball) + var(--pad) + 16px) 0 28px}
+:is(.lit,.no-gl).caught .go .go-t span{transform:translateY(-100%)}
+:is(.lit,.no-gl).caught .go .go-t span + span{left:28px}
 /* used once to export the still image */
 .export .pool,.export .word,.export .ui,.export .grain,.export .hint,.export .cue,.export .runway{display:none}
 html.export,.export body{background:transparent}
@@ -184,8 +196,6 @@ html.export,.export body{background:transparent}
     </header>
 
     <div class="bottom">
-      <div class="lede">
-        <p><strong>공을 받아 다음 플레이로.</strong>유격수가 공을 이어 주듯, 장면과 소리를 이어 하나의 이야기를 만듭니다.</p>
         <a class="go" href="portfolio.html">
           <span class="go-fill" aria-hidden="true"></span>
           <svg class="go-ball" viewBox="0 0 40 40" aria-hidden="true">
@@ -196,24 +206,6 @@ html.export,.export body{background:transparent}
           </svg>
           <span class="go-t"><span>포트폴리오 보기</span><span aria-hidden="true">포트폴리오 보기</span></span>
         </a>
-      </div>
-      <nav class="dia" aria-label="작업 바로가기">
-        <svg viewBox="0 0 240 214" aria-hidden="true">
-          <path class="grass" d="M120 196 L204 112 L120 28 L36 112 Z"/>
-          <circle class="mound" cx="120" cy="112" r="9"/>
-          <path class="path" d="M120 196 L204 112 L120 28 L36 112 Z"/>
-          <path class="run r1" pathLength="1" d="M120 196 L204 112"/>
-          <path class="run r2" pathLength="1" d="M204 112 L120 28"/>
-          <path class="run r3" pathLength="1" d="M120 28 L36 112"/>
-          <path class="run r4" pathLength="1" d="M36 112 L120 196"/>
-          <path class="plate" d="M113 190 H127 V196 L120 203 L113 196 Z"/>
-        </svg>
-        <span class="ss" style="--x:72;--y:62" aria-hidden="true"></span>
-        <a class="b2" href="portfolio.html#second" style="--x:120;--y:28"><i></i><span><b>2B</b>2D 디자인</span></a>
-        <a class="b3" href="portfolio.html#third" style="--x:36;--y:112"><i></i><span><b>3B</b>기획과 경험</span></a>
-        <a class="b1" href="portfolio.html#first" style="--x:204;--y:112"><i></i><span><b>1B</b>단편영화</span></a>
-        <a class="bh" href="portfolio.html#home" style="--x:120;--y:196"><i></i><span><b>홈</b>연락하기</span></a>
-      </nav>
     </div>
   </div>
 
@@ -240,9 +232,9 @@ html.export,.export body{background:transparent}
     const ss = (x) => { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x); };
     // Rack focus. Mid-pitch the lens leaves "hort / top" and finds "anghyeok's / pace"; the two S's stay sharp throughout.
     const focus = (m) => {
-      const out = ss(m / .6), inn = 1 - ss((m - .4) / .6);            // how far each take is from focus, 0 = sharp
-      const oa = 1 - ss((m - .28) / .34), ob = ss((m - .38) / .34);    // the outgoing take fades as it softens, the new one as it sharpens
-      const maxB = calm ? 0 : .075 * f0;
+      const out = ss(m / .5), inn = 1 - ss((m - .45) / .55);           // how far each take is from focus, 0 = sharp
+      const oa = 1 - ss((m - .2) / .32), ob = ss((m - .42) / .32);     // the old take is almost gone before the new one shows;
+      const maxB = calm ? 0 : .16 * f0;                                 // for a beat only the two S's are left, as in the logo
       tails.forEach(([a, b]) => {
         a.style.opacity = oa; b.style.opacity = ob;
         a.style.filter = out * maxB > .3 ? `blur(${(out * maxB).toFixed(1)}px)` : 'none';
@@ -268,9 +260,12 @@ html.export,.export body{background:transparent}
       vertical = W < 760 || W / H < .9;
       word.classList.toggle('v', vertical);
       if (!vertical) {
-        S.cy = H * .47;
-        f0 = Math.min((W - 2 * gut) / (R.s1 + R.t1 + .12 + .7), H * .5);   // sized for the opening name
-        S.d1 = Math.min(W * .4, H * .56);
+        // each word gets one half of the screen beside the ball, so the ball never slides sideways
+        f0 = Math.min((W / 2 - gut) / (Math.max(R.s1, R.t1) + .41), H * .5);   // sized for the opening name
+        band = [topBar.getBoundingClientRect().bottom + 20, bottom.getBoundingClientRect().top - 20];
+        const room = band[1] - band[0];
+        S.d1 = Math.min(W * .4, H * .56, room - 44);                             // 44px under the ball for the drag hint
+        S.cy = Math.min(Math.max(H * .47, band[0] + S.d1 / 2), band[1] - 44 - S.d1 / 2);
       } else {
         band = [topBar.getBoundingClientRect().bottom + 16, bottom.getBoundingClientRect().top - 20];
         S.cy = (band[0] + band[1]) / 2;
@@ -292,9 +287,8 @@ html.export,.export body{background:transparent}
       if (!vertical) {
         const d0 = .7 * f0;
         D = d0 + (S.d1 - d0) * e;
-        f = Math.min(f0, (W - 2 * gut - D) / (rS + rT + .12));
-        // centre the whole group, not the ball: "Short" is wider than "Stop"
-        const pad = .06 * f, y = S.cy - .39 * f, k = f / f0, cx = S.cx = W / 2 + (rS - rT) * f / 2;
+        f = Math.min(f0, (W / 2 - D / 2 - gut) / (Math.max(rS, rT) + .06));
+        const pad = .06 * f, y = S.cy - .39 * f, k = f / f0, cx = S.cx = W / 2;
         w1.style.transform = `translate(calc(${cx - D / 2 - pad}px - 100%), ${y}px) scale(${k})`;
         w2.style.transform = `translate(${cx + D / 2 + pad}px, ${y}px) scale(${k})`;
         below = S.cy + .39 * f + 28;
